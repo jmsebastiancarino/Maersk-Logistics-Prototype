@@ -24,7 +24,8 @@ select:focus{outline:2px solid var(--accent)}
 .top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.01em}
-.brand img{height:28px;width:auto}
+.brand .logo{background:#fff;border-radius:6px;padding:6px 10px;display:flex}
+.brand img{height:24px;width:auto;display:block}
 .brand small{font-weight:400;font-size:15px;color:#a9d8ea}
 .top .note{border:0;color:#a9d8ea;padding:0}
 .kpi b{color:var(--ink)}
@@ -62,7 +63,7 @@ tr.hot td{background:var(--warn);color:var(--warnInk)}
 </style>
 
 <header class="band top"><div class="wrap">
-  <div class="brand"><img src="assets/maersk-logo.svg" alt="" onerror="this.remove()">MAERSK <small>Philippines · Warehouse Planning</small></div>
+  <div class="brand"><span class="logo"><img src="assets/maersk-logo.jpg" alt="Maersk" onerror="this.parentNode.replaceWith('MAERSK')"></span><small>Philippines · Warehouse Planning</small></div>
   <div class="note">Prototype · synthetic data · not an official Maersk tool · AIM MAIDA 2027</div>
 </div></header>
 <div class="band"><div class="wrap">
