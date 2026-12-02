@@ -24,7 +24,7 @@ HISTORY_WEEKS = 52
 PALLETS_PER_WORKER_WEEK = 240        # 6 shifts x 40 pallet moves
 TRUCK_SLOTS_PER_DOCK_WEEK = 60       # loading slots per dock door per week
 WEEKLY_HANDLING_CAPACITY = {         # pallet moves (in + out) per week
-    "Calamba DC": 8500, "Manila North": 6000, "Cebu": 3800, "Davao": 2600,
+    "Calamba DC": 9500, "Manila North": 6600, "Cebu": 4200, "Davao": 2900,
 }
 ASSUMPTIONS = {
     "pallets_per_worker_week": PALLETS_PER_WORKER_WEEK,
@@ -160,6 +160,7 @@ def main() -> None:
     }
     out = ROOT / "data" / "forecast_output.json"
     out.write_text(json.dumps(payload, separators=(",", ":")))
+    (ROOT / "wireframe" / "forecast_output.json").write_text(out.read_text())  # copy for the page
 
     print(f"Wrote {out.name} ({out.stat().st_size/1e3:.0f} KB)")
     for m in MEASURES:
