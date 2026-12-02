@@ -1,0 +1,177 @@
+[
+ {
+  "id": "CSA-LUNTIAN \u00a71",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "1. Scope",
+  "text": "Warehousing at Calamba DC and Manila North, and distribution to retail consignees in Luzon, Visayas and Mindanao."
+ },
+ {
+  "id": "CSA-LUNTIAN \u00a72",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "2. Delivery windows",
+  "text": "Deliveries to supermarkets must arrive between 6:00 AM and 4:00 PM. The delivery window end for Luntian Foods is 4:00 PM, which replaces the standard 5:00 PM."
+ },
+ {
+  "id": "CSA-LUNTIAN \u00a73",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "3. Service levels",
+  "text": "On-time in-full (OTIF) target is 97% per month. Proof of delivery must be available to the client within 72 hours of delivery."
+ },
+ {
+  "id": "CSA-LUNTIAN \u00a74",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "4. Shortage and damage claims",
+  "text": "Luntian Foods may file a claim for shortage or damage within 7 calendar days of the delivery date shown on the DR. Claims must include the DR number, quantity affected and photos for damage. The provider will credit the invoice value of the affected goods for valid claims. Food items noted as wet or with broken seals are treated as total loss for that carton."
+ },
+ {
+  "id": "CSA-LUNTIAN \u00a75",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "5. Unattended delivery",
+  "text": "Goods may not be left with security guards or unattended at any consignee. An unsigned DR is treated as not delivered until confirmed."
+ },
+ {
+  "id": "CSA-LUNTIAN \u00a76",
+  "doc": "CSA-LUNTIAN",
+  "doc_title": "Client Service Agreement: Luntian Foods (extract)",
+  "section": "6. Penalties",
+  "text": "If monthly OTIF falls below 95%, a service credit of 2% of that month's distribution fees applies."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a71",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "1. Scope",
+  "text": "Temperature-controlled and ambient warehousing at Calamba DC and Cebu, and distribution to pharmacies and hospitals."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a72",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "2. Delivery windows",
+  "text": "Standard delivery window end is 5:00 PM. Hospital deliveries flagged \"urgent\" on the sales order must arrive within 24 hours of order release."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a73",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "3. Shortage and damage claims",
+  "text": "MediLuz Pharma may file a claim within 3 calendar days of the delivery date for shortage or damage. Any damaged pharmaceutical carton must be returned to the origin site and quarantined; it may not be resold or destroyed without written client approval. Claims are credited at full replacement cost."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a74",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "4. Signature requirement",
+  "text": "Every DR must be signed by a licensed pharmacist or an authorised receiver named in the consignee list. Deliveries signed by other staff, or unsigned, must be reported to the client within 24 hours."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a75",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "5. Product handling",
+  "text": "Cartons must be kept dry and below 30\u00b0C during transport. A carton noted as wet is treated as damaged regardless of visible damage to the product."
+ },
+ {
+  "id": "CSA-MEDILUZ \u00a76",
+  "doc": "CSA-MEDILUZ",
+  "doc_title": "Client Service Agreement: MediLuz Pharma (extract)",
+  "section": "6. Penalties",
+  "text": "Each unreported exception found during the client's monthly audit incurs a PHP 5,000 penalty."
+ },
+ {
+  "id": "HSA-01 \u00a71",
+  "doc": "HSA-01",
+  "doc_title": "Haulier Services Agreement Terms (standard, extract)",
+  "section": "1. Proof of delivery",
+  "text": "The haulier must return signed DR copies within 48 hours of delivery. Each DR returned late incurs a PHP 500 deduction from the trip rate."
+ },
+ {
+  "id": "HSA-01 \u00a72",
+  "doc": "HSA-01",
+  "doc_title": "Haulier Services Agreement Terms (standard, extract)",
+  "section": "2. Liability for shortage and damage",
+  "text": "The haulier is liable for shortage and damage that happen between loading and delivery, unless noted on the loading tally at origin. Liability is capped at the invoice value of the affected goods, up to PHP 100,000 per trip. The provider deducts the agreed amount from the next payment after a claim is validated."
+ },
+ {
+  "id": "HSA-01 \u00a73",
+  "doc": "HSA-01",
+  "doc_title": "Haulier Services Agreement Terms (standard, extract)",
+  "section": "3. On-time performance",
+  "text": "Target on-time delivery is 95% per month, measured against the delivery window in the sales order. Below 90% for two consecutive months, the provider may reduce the haulier's allocated volume or end the agreement with 30 days' notice. Delays from typhoon signal no. 2 or higher, or government road closures, are excused."
+ },
+ {
+  "id": "HSA-01 \u00a74",
+  "doc": "HSA-01",
+  "doc_title": "Haulier Services Agreement Terms (standard, extract)",
+  "section": "4. Scorecard",
+  "text": "Haulier performance is reviewed monthly on: on-time rate, exception rate (shortage, damage, unsigned DR) per 100 trips, and DR return within 48 hours. The scorecard is shared with the haulier at each monthly review."
+ },
+ {
+  "id": "HSA-01 \u00a75",
+  "doc": "HSA-01",
+  "doc_title": "Haulier Services Agreement Terms (standard, extract)",
+  "section": "5. Unsigned deliveries",
+  "text": "Leaving goods without a valid signature is a breach unless the dispatcher approved it in writing. Three breaches in one month trigger a formal warning."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a71",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "1. Purpose",
+  "text": "This procedure sets how drivers, dispatchers and warehouse staff handle delivery receipts (DR) and proof of delivery (POD), and how delivery exceptions are recorded and escalated."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a72",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "2. Return of delivery receipts",
+  "text": "The haulier must return the signed white and pink copies of every DR to the origin site within 48 hours of delivery. Dispatch scans the pink copy and files it under the sales order number. A DR not returned within 48 hours is logged as \"POD missing\" and the haulier is notified the same day."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a73",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "3. Shortage",
+  "text": "A shortage is any quantity received lower than quantity shipped. The driver must have the consignee write the shortage in the Remarks field, with the number of cases. Dispatch must report the shortage to the client's account coordinator within 24 hours of receiving the DR. Shortages are investigated by checking the loading tally and CCTV at the origin site within 3 working days."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a74",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "4. Damage",
+  "text": "Damaged goods must be noted on the DR with the number of cases or cartons and a short description (for example wet, crushed, dented). The driver must take at least two photos of the damaged goods before leaving the consignee. If the consignee refuses the damaged items, the driver brings them back to the origin site as a return, tagged with the DR number. Damage reports go to the client's account coordinator within 24 hours."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a75",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "5. Late delivery",
+  "text": "A delivery is late when the time received is after the consignee's delivery window end time stated in the sales order. Standard window end is 5:00 PM unless the client agreement says otherwise. The driver must record the actual arrival time on the DR. Late deliveries caused by typhoon signal no. 2 or higher, or by road closures ordered by government, are recorded as excused."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a76",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "6. Unsigned or incomplete DR",
+  "text": "A DR without the consignee's signature and printed name is not valid proof of delivery. If no authorised receiver is available, the driver must call the dispatcher before leaving the goods. Goods must not be left with a security guard unless the client agreement allows it. An unsigned DR is flagged \"needs verification\" and dispatch must get written confirmation from the consignee (email or message) within 2 working days."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a77",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "7. Escalation",
+  "text": "Escalate to the Operations Supervisor when: a single DR has shortage or damage above 10% of the shipped quantity; the same haulier has three or more exceptions in one week; or a client asks to file a claim. The Operations Supervisor decides whether to open a formal claim and informs the client within 1 working day."
+ },
+ {
+  "id": "SOP-DEL-01 \u00a78",
+  "doc": "SOP-DEL-01",
+  "doc_title": "SOP-DEL-01 Delivery Receipt Handling and Exceptions",
+  "section": "8. Records",
+  "text": "Scanned DRs are kept for 5 years. Exception records must include the DR number, sales order number, exception type, quantity affected, and actions taken."
+ }
+]

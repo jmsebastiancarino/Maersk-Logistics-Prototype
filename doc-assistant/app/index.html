@@ -1,0 +1,257 @@
+<meta charset="utf-8">
+<title>Maersk PH Delivery Paperwork Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operations tool for a dispatch supervisor (local demo only)
+   IDEA the dispatcher's DR tray: paper on the left, what the AI read on the right
+   PICTURE the scanned receipt beside its extracted fields and flags
+   COLOUR white, Maersk navy #00243D, Maersk blue #42B0D5 accent, amber for exceptions, red for review
+   TYPE Source Sans 3
+   LAYOUT navy header + tabs; Inbox = list | scan | fields; Ask = question, answer, sources; Summary = KPIs + bars */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#00172a);--ink:light-dark(#00243d,#e6f1f6);--mute:light-dark(#5b6f7d,#8fa9b8);--line:light-dark(#d7e3ea,#163a52);--soft:light-dark(#eef6fa,#06243a);--accent:#42b0d5;--navy:#00243d;--warn:light-dark(#fde3c2,#5a3a12);--warnInk:light-dark(#6b3a00,#ffd9a8);--rev:light-dark(#fbd5d5,#5a1a1a);--revInk:light-dark(#8a1c1c,#ffc9c9);--ok:light-dark(#dcefe3,#133a24);--okInk:light-dark(#1d5a34,#bfe8cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:0}
+.top .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.logo{background:#fff;border-radius:6px;padding:6px 10px;display:flex}.logo img{height:22px;display:block}
+.note{font-size:13px;color:#a9d8ea}
+.mode{font-size:13px;border:1px solid #a9d8ea;border-radius:99px;padding:2px 10px;color:#fff}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav button{font:600 16px inherit;font-family:inherit;color:#cfe8f2;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}
+nav button:hover{color:#fff}
+main{padding-block:20px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inbox{display:grid;gap:16px;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1000px){.inbox{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.fields{grid-column:1/-1}}
+@media(max-width:640px){.inbox{grid-template-columns:minmax(0,1fr)}}
+.list{border:1px solid var(--line);border-radius:8px;max-height:760px;overflow:auto}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+.item:hover{background:var(--soft)}.item[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.item b{font-size:15px}.item small{color:var(--mute);font-size:13px;grid-column:1/-1}
+.pill{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap;align-self:start}
+.p-clean{background:var(--ok);color:var(--okInk)}.p-exception{background:var(--warn);color:var(--warnInk)}.p-review{background:var(--rev);color:var(--revInk)}
+.scan{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eee;align-self:start}
+.scan img{display:block;width:100%;height:auto}
+.panel{border:1px solid var(--line);border-radius:8px;padding:14px}
+.panel h2{font-size:18px;margin:0 0 8px}
+.flag{border-radius:6px;padding:8px 10px;margin:6px 0;font-size:15px}
+.flag.e{background:var(--warn);color:var(--warnInk)}.flag.r{background:var(--rev);color:var(--revInk)}.flag.c{background:var(--ok);color:var(--okInk)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:5px 6px;border-bottom:1px solid var(--ink)}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv td:first-child{color:var(--mute);width:38%}
+.conf{font-size:12px;color:var(--mute);white-space:nowrap}.conf.low{color:var(--revInk);font-weight:700}
+.ask{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text]{flex:1 1 280px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:10px 12px;min-height:44px}
+.btn{font:700 16px inherit;font-family:inherit;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn:hover{background:#0a3a5c}
+.answer{font-size:17px;line-height:1.55;margin-top:14px}
+.answer .cite{font-size:13px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.demo{font-size:13px;color:var(--mute);margin-top:10px}
+.src{border-top:1px solid var(--line);padding:10px 0}
+.src b{font-size:14px}.src p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.kpi{background:var(--bg);padding:12px 14px}.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em}.kpi span{font-size:13px;color:var(--mute)}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar div{height:16px;background:var(--soft)}.bar i{display:block;height:100%;background:var(--accent)}.bar i.hot{background:#e8912d}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div class="row">
+    <div class="brand"><span class="logo"><img src="assets/maersk-logo.jpg" alt="Maersk" onerror="this.parentNode.replaceWith('MAERSK')"></span>Philippines · Delivery Paperwork Assistant</div>
+    <div class="note"><span class="mode" id="mode">Demo mode</span> Prototype · synthetic documents · not an official Maersk tool</div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="inbox" aria-selected="true">Inbox</button>
+    <button role="tab" data-tab="ask" aria-selected="false">Ask the SOPs</button>
+    <button role="tab" data-tab="summary" aria-selected="false">Summary</button>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section id="inbox">
+    <h1 id="inboxTitle">Loading delivery receipts…</h1>
+    <p class="sub">Scanned delivery receipts read by AI, checked against the sales order. Low-confidence reads go to a person before anything is filed.</p>
+    <div class="chips" id="filters"></div>
+    <div class="inbox">
+      <div class="list" id="list"></div>
+      <div class="scan" id="scan"></div>
+      <div class="fields" id="fields"></div>
+    </div>
+  </section>
+
+  <section id="ask" hidden>
+    <h1>Ask about delivery rules and receipts</h1>
+    <p class="sub">Answers come only from the SOP, client agreements and haulier terms, with the section cited. Name a DR number to bring in that receipt.</p>
+    <div class="ask">
+      <div class="panel">
+        <form id="askForm"><input type="text" id="q" autocomplete="off" placeholder="e.g. Can the client still claim for DR-240163, and by when?"><button class="btn">Ask</button></form>
+        <div class="chips" id="presets" style="margin-top:10px"></div>
+        <div id="answer"></div>
+      </div>
+      <div class="panel"><h2>Sources used</h2><div id="sources"><p class="sub">Ask a question to see the passages retrieved.</p></div></div>
+    </div>
+  </section>
+
+  <section id="summary" hidden>
+    <h1 id="sumTitle"></h1>
+    <p class="sub">40 synthetic delivery receipts, November 2026. Exception rate = receipts with at least one exception, per 100 trips.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="panel"><h2>Exceptions per 100 trips, by haulier</h2><div id="byHaulier"></div><p class="demo">Haulier terms (HSA-01 §4) review this monthly.</p></div>
+      <div class="panel"><h2>Exceptions by type</h2><div id="byType"></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h2>Retrieval test: did search find the right section?</h2>
+      <p class="demo" id="evalNote"></p>
+      <div class="scroll"><table><thead><tr><th>Question</th><th>Expected section</th><th>Top result</th><th class="n">Found in top 3</th></tr></thead><tbody id="evalRows"></tbody></table></div>
+    </div>
+  </section>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={shortage:'Shortage',damage:'Damage',late:'Late delivery',unsigned:'Unsigned DR'};
+const FIELD={header:'Printed header',quantities:'Handwritten quantities',time_received:'Time received',signature:'Signature',remarks:'Remarks'};
+const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+let X,CH,EV,LIVE=false,filter='all',current=null;
+
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['inbox','ask','summary'].forEach(id=>$(id).hidden=id!==b.dataset.tab);
+}));
+
+// ---------- inbox ----------
+function renderList(){
+  const recs=X.records,c=s=>recs.filter(r=>r.status===s).length;
+  $('inboxTitle').textContent=`${c('exception')+c('review')} of ${recs.length} receipts need attention: ${c('exception')} exceptions, ${c('review')} for human review`;
+  const opts=[['all','All',recs.length],['exception','Exception',c('exception')],['review','Needs review',c('review')],['clean','Clean',c('clean')]];
+  $('filters').innerHTML=opts.map(([k,l,n])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l} · ${n}</button>`).join('');
+  $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderList()});
+  const shown=recs.filter(r=>filter==='all'||r.status===filter);
+  $('list').innerHTML=shown.map(r=>`<button class="item" data-dr="${esc(r.dr_number)}" aria-current="${current===r.dr_number}"><b>${esc(r.dr_number)}</b><span class="pill p-${r.status}">${r.status==='review'?'Review':r.status==='exception'?'Exception':'Clean'}</span><small>${esc(r.consignee)} · ${esc(r.haulier)}</small></button>`).join('');
+  $('list').querySelectorAll('.item').forEach(b=>b.onclick=()=>show(b.dataset.dr));
+  if(!current||!shown.some(r=>r.dr_number===current))show(shown[0]?.dr_number);
+}
+function show(dr){
+  current=dr;const r=X.records.find(x=>x.dr_number===dr);if(!r)return;
+  $('list').querySelectorAll('.item').forEach(b=>b.setAttribute('aria-current',b.dataset.dr===dr));
+  $('scan').innerHTML=`<img src="${esc(r.scan)}" alt="Scanned delivery receipt ${esc(dr)}">`;
+  const cf=k=>`<span class="conf ${r.confidence[k]<0.8?'low':''}">${Math.round(r.confidence[k]*100)}%</span>`;
+  const flags=[
+    ...r.low_confidence.map(k=>`<div class="flag r"><b>Check by hand:</b> ${FIELD[k]} read with ${Math.round(r.confidence[k]*100)}% confidence.</div>`),
+    ...r.exceptions.map(e=>`<div class="flag e"><b>${LABEL[e]}</b>${e==='late'?` · window ended ${esc(r.window_end)}`:''}</div>`),
+    r.escalate?`<div class="flag e"><b>Escalate to Operations Supervisor:</b> ${r.affected_pct}% of shipped quantity affected (over 10%, SOP-DEL-01 §7).</div>`:'',
+    !r.exceptions.length&&!r.low_confidence.length?'<div class="flag c">Clean: matches the sales order, signed, on time.</div>':''
+  ].join('');
+  $('fields').innerHTML=`<div class="panel"><h2>What the AI read</h2>${flags}
+    <table class="kv" style="margin-top:10px"><tbody>
+    <tr><td>DR / Sales order</td><td>${esc(r.dr_number)} / ${esc(r.sales_order)} ${cf('header')}</td></tr>
+    <tr><td>Client</td><td>${esc(r.client)}</td></tr><tr><td>Consignee</td><td>${esc(r.consignee)}</td></tr>
+    <tr><td>Haulier · site</td><td>${esc(r.haulier)} · ${esc(r.origin_site)}</td></tr>
+    <tr><td>Delivered</td><td>${esc(fmtDate(r.delivery_date))}, ${esc(r.time_received||'–')} ${cf('time_received')}</td></tr>
+    <tr><td>Signed by</td><td>${r.signed?esc(r.receiver_name):'<b>Not signed</b>'} ${cf('signature')}</td></tr>
+    <tr><td>Remarks</td><td>${r.remarks?`“${esc(r.remarks)}”`:'–'} ${cf('remarks')}</td></tr></tbody></table>
+    <div class="scroll"><table style="margin-top:10px"><thead><tr><th>Item</th><th class="n">Shipped</th><th class="n">Rec'd</th><th class="n">Damaged</th></tr></thead><tbody>
+    ${r.items.map(i=>`<tr><td>${esc(i.sku)}</td><td class="n">${i.qty_expected}</td><td class="n">${i.qty_received<i.qty_expected?`<b>${i.qty_received}</b>`:i.qty_received}</td><td class="n">${i.qty_damaged?`<b>${i.qty_damaged}</b>`:'–'}</td></tr>`).join('')}
+    </tbody></table></div><p class="demo">Quantities ${cf('quantities')}. ${X.metrics.mode==='simulated'?'Demo: extraction simulated from known values; run live mode for real model reads.':''}</p></div>`;
+}
+
+// ---------- retrieval (same BM25 as pipeline/rag.py) ----------
+const STOP=new Set('a an the of to and or in on for is are be by with at as from that this it its any if within must may will not no per each'.split(' '));
+const tok=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w));
+let IDX;
+function buildIndex(){
+  const docs=CH.map(c=>tok(c.doc_title+' '+c.section+' '+c.text)),df={};
+  docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+  const n=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/n,idf={};
+  for(const w in df)idf[w]=Math.log(1+(n-df[w]+.5)/(df[w]+.5));
+  IDX={docs,avg,idf};
+}
+function search(q,k=4){
+  const qt=tok(q);
+  return IDX.docs.map((d,i)=>{const tf={};d.forEach(w=>tf[w]=(tf[w]||0)+1);
+    const s=qt.reduce((a,w)=>a+(IDX.idf[w]||0)*(tf[w]||0)*2.4/((tf[w]||0)+1.4*(.25+.75*d.length/IDX.avg)),0);
+    return {...CH[i],score:s}}).filter(c=>c.score>0).sort((a,b)=>b.score-a.score).slice(0,k);
+}
+
+// ---------- ask ----------
+const PRESETS=['Can the client still claim for DR-240163, and by when?','What should we do about DR-240100?','Can the driver leave goods with the security guard?','What happens if a haulier returns a DR late?','Is a late delivery during typhoon signal no. 2 excused?','Who must sign MediLuz delivery receipts?'];
+$('presets').innerHTML=PRESETS.map(p=>`<button class="chip" type="button">${esc(p)}</button>`).join('');
+$('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
+$('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)ask(q)});
+
+function addDays(s,n){const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const todayISO=addDays(new Date().toLocaleDateString('en-CA'),0);
+function demoAnswer(q,passages,recs){
+  // No language model in demo mode: assemble the answer from the top passage and any named DR.
+  const parts=[];
+  recs.forEach(r=>{
+    const doc={'Luntian Foods':'CSA-LUNTIAN','MediLuz Pharma':'CSA-MEDILUZ'}[r.client];
+    const claim=doc&&CH.find(c=>c.doc===doc&&/claim/i.test(c.section));
+    const m=claim&&claim.text.match(/within (\d+) calendar days/);
+    const exc=r.exceptions.length?r.exceptions.map(e=>LABEL[e].toLowerCase()).join(' and '):'no exceptions';
+    parts.push(`${esc(r.dr_number)} (${esc(r.client)}, delivered ${esc(fmtDate(r.delivery_date))}) shows ${esc(exc)}${r.notes.length?': '+esc(r.notes.join('; ')):''}.`);
+    if(m)parts.push(`${esc(r.client)} can claim within ${m[1]} calendar days of delivery, so the deadline is <b>${esc(fmtDate(addDays(r.delivery_date,+m[1])))}</b> <span class="cite">${esc(claim.id)}</span>. ${addDays(r.delivery_date,+m[1])<todayISO?'<b>That deadline has passed</b>; a late claim needs the Operations Supervisor <span class="cite">SOP-DEL-01 §7</span>.':'The claim window is still open.'}`);
+    else if(r.exceptions.length)parts.push(`No client agreement on file for ${esc(r.client)}; the standard SOP applies: report shortage or damage to the account coordinator within 24 hours <span class="cite">SOP-DEL-01 §3</span>.`);
+  });
+  if(passages[0]&&!recs.length){const p=passages[0],sent=p.text.split(/(?<=\.)\s+/),qt=new Set(tok(q));
+    const best=sent.map(s=>({s,n:tok(s).filter(w=>qt.has(w)).length})).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.s);
+    parts.push(`${esc(best.join(' '))} <span class="cite">${esc(p.id)}</span>`);}
+  if(!parts.length)parts.push("I couldn't find this in the SOPs or agreements. Ask the Operations Supervisor.");
+  return parts.join(' ');
+}
+async function ask(q){
+  $('answer').innerHTML='<p class="demo">Searching…</p>';
+  const ids=(q.toUpperCase().match(/DR-\d{6}/g)||[]);
+  const recs=X.records.filter(r=>ids.includes(r.dr_number));
+  let passages=search(q),html;
+  if(LIVE){try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})}).then(r=>r.json());
+      passages=r.passages;html=esc(r.answer).replace(/\[([A-Z-]+ §\d+)\]/g,'<span class="cite">$1</span>').replace(/\n/g,'<br>')+'<p class="demo">Answered by Claude from the passages shown.</p>';
+    }catch(e){html='<p class="demo">Live server error; showing demo answer.</p>'+demoAnswer(q,passages,recs)}}
+  else html=demoAnswer(q,passages,recs)+'<p class="demo">Demo mode: answer assembled from the top passages without a language model. Live mode has Claude write it from the same sources.</p>';
+  $('answer').innerHTML=`<div class="answer">${html}</div>`;
+  $('sources').innerHTML=passages.length?passages.map((p,i)=>`<div class="src"><b>${i+1}. ${esc(p.id)} · ${esc(p.section)}</b><p>${esc(p.text.slice(0,260))}${p.text.length>260?'…':''}</p></div>`).join(''):'<p class="sub">No matching passages.</p>';
+}
+
+// ---------- summary ----------
+function bars(el,rows,max,hotIdx){$(el).innerHTML=rows.map(([l,v,t],i)=>`<div class="bar"><span>${esc(l)}</span><div><i class="${i===hotIdx?'hot':''}" style="width:${v/max*100}%"></i></div><em>${t}</em></div>`).join('')}
+function renderSummary(){
+  const R=X.records,m=X.metrics,withExc=R.filter(r=>r.exceptions.length);
+  const hs=[...new Set(R.map(r=>r.haulier))].map(h=>{const t=R.filter(r=>r.haulier===h);return [h,t.filter(r=>r.exceptions.length).length/t.length*100,t.length]}).sort((a,b)=>b[1]-a[1]);
+  const top=R.filter(r=>r.haulier===hs[0][0]);$('sumTitle').textContent=`${hs[0][0]} has the most exceptions: ${top.filter(r=>r.exceptions.length).length} of ${top.length} trips`;
+  $('kpis').innerHTML=[[R.length,'Receipts read'],[withExc.length,'With exceptions'],[m.needs_review,'Sent to human review'],[R.filter(r=>r.escalate).length,'Escalations (>10% affected)'],[Math.round(EV['hit@3']*100)+'%','Retrieval found right section (top 3)'],[m.mode==='live'?Math.round(m.recall*100)+'%':'Pending','Exception recall'+(m.mode==='live'?'':' (needs live run)')]]
+    .map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  bars('byHaulier',hs.map(([h,v,n])=>[h,v,`${Math.round(v)} (${n})`]),100,0);
+  const types=Object.keys(LABEL).map(k=>[LABEL[k],R.filter(r=>r.exceptions.includes(k)).length]).sort((a,b)=>b[1]-a[1]);
+  bars('byType',types.map(([l,v])=>[l,v,v]),Math.max(...types.map(t=>t[1])));
+  $('evalNote').textContent=`${EV.n} test questions with known answers. Top result correct ${Math.round(EV['hit@1']*100)}%, right section in top 3 ${Math.round(EV['hit@3']*100)}%. The miss shows keyword search not linking "sign" to "signature"; embeddings would fix this.`;
+  $('evalRows').innerHTML=EV.rows.map(r=>`<tr><td>${esc(r.question)}</td><td>${esc(r.expected.join(', '))}</td><td>${esc(r.retrieved[0]||'–')}</td><td class="n">${r['hit@3']?'Yes':'<b>No</b>'}</td></tr>`).join('');
+}
+
+// ---------- boot ----------
+Promise.all(['data/extractions.json','data/chunks.json','data/rag_eval.json'].map(u=>fetch(u).then(r=>r.json()))).then(([x,c,e])=>{
+  X=x;CH=c;EV=e;buildIndex();renderList();renderSummary();
+  fetch('/api/health').then(r=>r.ok?r.json():null).then(h=>{if(h&&h.live){LIVE=true;$('mode').textContent='Live · '+h.model}}).catch(()=>{});
+}).catch(()=>{$('inboxTitle').textContent='Could not load data';});
+}
+</script>

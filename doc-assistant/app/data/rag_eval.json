@@ -1,0 +1,231 @@
+{
+ "n": 17,
+ "hit@1": 0.941,
+ "hit@3": 0.941,
+ "rows": [
+  {
+   "question": "How long does the haulier have to return signed DR copies?",
+   "expected": [
+    "SOP-DEL-01 \u00a72",
+    "HSA-01 \u00a71"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a71",
+    "SOP-DEL-01 \u00a72",
+    "SOP-DEL-01 \u00a71"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What is the deduction if a haulier returns a DR late?",
+   "expected": [
+    "HSA-01 \u00a71"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a71",
+    "SOP-DEL-01 \u00a75",
+    "HSA-01 \u00a74"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "By when must a shortage be reported to the client's account coordinator?",
+   "expected": [
+    "SOP-DEL-01 \u00a73"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a73",
+    "SOP-DEL-01 \u00a74",
+    "SOP-DEL-01 \u00a77"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "How many photos must the driver take of damaged goods?",
+   "expected": [
+    "SOP-DEL-01 \u00a74"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a74",
+    "SOP-DEL-01 \u00a71",
+    "CSA-LUNTIAN \u00a74"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What counts as a late delivery?",
+   "expected": [
+    "SOP-DEL-01 \u00a75"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a75",
+    "HSA-01 \u00a71",
+    "SOP-DEL-01 \u00a71"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "Is a delay during typhoon signal no. 2 excused?",
+   "expected": [
+    "SOP-DEL-01 \u00a75",
+    "HSA-01 \u00a73"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a73",
+    "SOP-DEL-01 \u00a75",
+    "CSA-MEDILUZ \u00a76"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "Can the driver leave goods with the security guard?",
+   "expected": [
+    "SOP-DEL-01 \u00a76",
+    "CSA-LUNTIAN \u00a75"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a76",
+    "CSA-LUNTIAN \u00a75",
+    "SOP-DEL-01 \u00a74"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "When should a delivery exception be escalated to the Operations Supervisor?",
+   "expected": [
+    "SOP-DEL-01 \u00a77"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a77",
+    "SOP-DEL-01 \u00a71",
+    "SOP-DEL-01 \u00a78"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "How long are scanned DRs kept?",
+   "expected": [
+    "SOP-DEL-01 \u00a78"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a78",
+    "SOP-DEL-01 \u00a71",
+    "CSA-MEDILUZ \u00a75"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What is Luntian Foods' delivery window end time?",
+   "expected": [
+    "CSA-LUNTIAN \u00a72"
+   ],
+   "retrieved": [
+    "CSA-LUNTIAN \u00a72",
+    "SOP-DEL-01 \u00a75",
+    "CSA-LUNTIAN \u00a73"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "How many days does Luntian Foods have to file a shortage claim?",
+   "expected": [
+    "CSA-LUNTIAN \u00a74"
+   ],
+   "retrieved": [
+    "CSA-LUNTIAN \u00a74",
+    "CSA-MEDILUZ \u00a73",
+    "SOP-DEL-01 \u00a73"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What happens to wet food cartons for Luntian?",
+   "expected": [
+    "CSA-LUNTIAN \u00a74"
+   ],
+   "retrieved": [
+    "CSA-LUNTIAN \u00a74",
+    "CSA-MEDILUZ \u00a75",
+    "SOP-DEL-01 \u00a74"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "Within how many days can MediLuz Pharma file a damage claim?",
+   "expected": [
+    "CSA-MEDILUZ \u00a73"
+   ],
+   "retrieved": [
+    "CSA-MEDILUZ \u00a73",
+    "CSA-LUNTIAN \u00a74",
+    "SOP-DEL-01 \u00a77"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "Who is allowed to sign MediLuz delivery receipts?",
+   "expected": [
+    "CSA-MEDILUZ \u00a74"
+   ],
+   "retrieved": [
+    "SOP-DEL-01 \u00a71",
+    "SOP-DEL-01 \u00a72",
+    "CSA-MEDILUZ \u00a73"
+   ],
+   "hit@1": false,
+   "hit@3": false
+  },
+  {
+   "question": "What is the haulier's liability cap per trip?",
+   "expected": [
+    "HSA-01 \u00a72"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a72",
+    "HSA-01 \u00a71",
+    "HSA-01 \u00a73"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What happens if a haulier's on-time rate is below 90% for two months?",
+   "expected": [
+    "HSA-01 \u00a73"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a73",
+    "HSA-01 \u00a74",
+    "HSA-01 \u00a71"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  },
+  {
+   "question": "What is on the haulier monthly scorecard?",
+   "expected": [
+    "HSA-01 \u00a74"
+   ],
+   "retrieved": [
+    "HSA-01 \u00a74",
+    "CSA-MEDILUZ \u00a76",
+    "CSA-LUNTIAN \u00a76"
+   ],
+   "hit@1": true,
+   "hit@3": true
+  }
+ ]
+}
