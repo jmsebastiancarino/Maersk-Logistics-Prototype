@@ -95,7 +95,7 @@
         for (const h of sorted) { const s = ops.scorecard[h];
           add(`${h}: exceptions on ${pct(s.exception_rate)} of ${s.trips} trips, on-time ${pct(s.on_time_rate)}, unsigned ${pct(s.unsigned_rate)}. Action: ${s.action === 'shift' ? 'shift peak-week volume away' : s.action === 'watch' ? 'watch' : 'no action'}${s.flags.length ? ' (' + s.flags.join('; ') + ')' : ''}.`, 'Haulier scorecard · Nov receipts', Math.round(s.exception_rate * 100)); }
       }
-      return facts;
+      return facts.filter(f => f.source && f.source.startsWith('Haulier')).concat(facts.filter(f => !(f.source && f.source.startsWith('Haulier'))));
     }
 
     // ---------- rule answers (BM25 over SOP sections) ----------

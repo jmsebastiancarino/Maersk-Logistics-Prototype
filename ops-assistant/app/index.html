@@ -1,0 +1,341 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maersk PH Operations Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operations supervisor's Monday screen (local demo only, Maersk-branded)
+   IDEA one planning board where the forecast, hauliers and delivery paperwork meet
+   PICTURE a site x week capacity grid on the home tab; forecast chart; scan beside its reading
+   COLOUR white, Maersk navy #00243D, Maersk blue #42B0D5, amber for over-capacity and exceptions, red for review
+   TYPE Source Sans 3
+   LAYOUT navy header with site filter and tabs; home = finding, KPIs, grid, action cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#00172a);--ink:light-dark(#00243d,#e6f1f6);--mute:light-dark(#5b6f7d,#8fa9b8);--line:light-dark(#d7e3ea,#163a52);--soft:light-dark(#eef6fa,#06243a);--band:light-dark(#b9e2f0,#1d5a75);--accent:#42b0d5;--navy:#00243d;--warn:light-dark(#fde3c2,#5a3a12);--warnInk:light-dark(#6b3a00,#ffd9a8);--hot:#e8912d;--rev:light-dark(#fbd5d5,#5a1a1a);--revInk:light-dark(#8a1c1c,#ffc9c9);--ok:light-dark(#dcefe3,#133a24);--okInk:light-dark(#1d5a34,#bfe8cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.logo{background:#fff;border-radius:6px;padding:6px 10px;display:flex}.logo img{height:22px;display:block}
+.note{font-size:13px;color:#a9d8ea}.mode{border:1px solid #a9d8ea;border-radius:99px;padding:2px 10px;color:#fff;margin-right:6px}
+.navrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-top:10px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{font:600 16px "Source Sans 3",sans-serif;color:#cfe8f2;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
+.navrow nav{flex:1 1 auto;max-width:100%}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--accent)}nav button:hover{color:#fff}
+.sitepick{display:flex;align-items:center;gap:8px;padding-bottom:8px;font-size:14px;color:#cfe8f2}
+select{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px}
+.top select{background:#0a3a5c;color:#fff;border-color:#2a5a7c}
+main{padding-block:20px 40px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 6px;max-width:30ch}
+.sub{color:var(--mute);margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.kpi{background:var(--bg);padding:12px 14px}.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.warn{background:var(--warn);color:var(--warnInk)}.kpi.warn span{color:inherit}
+.panel{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
+.panel h2{font-size:18px;margin:0 0 4px}.h{font-size:13px;color:var(--mute);margin:0 0 10px}
+.home{display:grid;gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:900px){.home{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:7.5em repeat(12,minmax(0,1fr));gap:3px;font-size:13px}
+.grid .wk{color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden}
+.grid .sn{font-weight:600;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:38px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:12px;cursor:default}
+.c0{background:var(--soft);color:var(--mute)}.c1{background:var(--band);color:var(--ink)}.c2{background:var(--hot);color:#2b1600;font-weight:700}
+.grid .dim{opacity:.35}
+@media(max-width:600px){.grid{grid-template-columns:5em repeat(12,minmax(0,1fr))}.cell{font-size:0;height:30px}.grid .wk{font-size:0}.grid .wk:nth-child(4n+2){font-size:11px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.card{border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:10px}
+.card.w{border-left-color:var(--hot)}.card b{display:block;font-size:16px}.card p{margin:4px 0 0;font-size:15px}
+.card a{color:inherit;font-size:14px;font-weight:600}
+.cite{font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap;color:var(--mute)}
+.fig{position:relative;height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Source Sans 3",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.ctl label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}td.l,th.l{text-align:left;white-space:normal}
+tr.hot td{background:var(--warn);color:var(--warnInk)}
+.pill{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.p-clean,.p-ok{background:var(--ok);color:var(--okInk)}.p-exception,.p-watch{background:var(--warn);color:var(--warnInk)}.p-review,.p-shift{background:var(--rev);color:var(--revInk)}
+.inbox{display:grid;gap:16px;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1000px){.inbox{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.fields{grid-column:1/-1}}
+@media(max-width:640px){.inbox{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font:600 14px "Source Sans 3",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{border:1px solid var(--line);border-radius:8px;max-height:720px;overflow:auto}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:none;width:100%;text-align:left;font:inherit;color:inherit}
+.item:hover{background:var(--soft)}.item[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.item small{color:var(--mute);font-size:13px;grid-column:1/-1}
+.scan{border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}.scan img{display:block;width:100%}
+.flag{border-radius:6px;padding:8px 10px;margin:6px 0;font-size:15px}.flag.e{background:var(--warn);color:var(--warnInk)}.flag.r{background:var(--rev);color:var(--revInk)}.flag.c{background:var(--ok);color:var(--okInk)}
+.kv td{text-align:left;white-space:normal}.kv td:first-child{color:var(--mute);width:36%}
+.conf{font-size:12px;color:var(--mute)}.conf.low{color:var(--revInk);font-weight:700}
+.askg{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:820px){.askg{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text]{flex:1 1 260px;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:10px 12px;min-height:44px}
+.btn{font:700 16px "Source Sans 3",sans-serif;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:10px 18px;min-height:44px;cursor:pointer}
+.route{font-size:13px;color:var(--mute);margin:14px 0 6px}
+.facts{margin:0;padding-left:20px;font-size:16px}.facts li{margin:6px 0}
+.answer{font-size:17px;margin-top:10px;white-space:pre-wrap}
+.src{border-top:1px solid var(--line);padding:10px 0}.src b{font-size:14px}.src p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div class="row">
+    <div class="brand"><span class="logo"><img src="../../wireframe/assets/maersk-logo.jpg" alt="Maersk" onerror="this.parentNode.replaceWith('MAERSK')"></span>Philippines · Operations Assistant</div>
+    <div class="note"><span class="mode" id="mode">Demo mode</span>Prototype · synthetic data · not an official Maersk tool</div>
+  </div>
+  <div class="navrow">
+    <nav role="tablist">
+      <button role="tab" data-tab="home" aria-selected="true">This week</button>
+      <button role="tab" data-tab="demand" aria-selected="false">Demand &amp; capacity</button>
+      <button role="tab" data-tab="paper" aria-selected="false">Delivery paperwork</button>
+      <button role="tab" data-tab="ask" aria-selected="false">Ask</button>
+    </nav>
+    <label class="sitepick" for="site">Site <select id="site"></select></label>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <!-- THIS WEEK -->
+  <section id="home">
+    <h1 id="homeTitle">Loading…</h1>
+    <p class="sub" id="homeSub"></p>
+    <div class="kpis" id="homeKpis"></div>
+    <div class="home">
+      <div class="panel">
+        <h2>Handling capacity used, next 12 weeks</h2>
+        <p class="h">Forecast pallet moves as % of each site's weekly capacity. Amber = above 95%.</p>
+        <div class="grid" id="grid"></div>
+        <div class="legend"><span><i style="background:var(--soft)"></i>Below 80%</span><span><i style="background:var(--band)"></i>80–95%</span><span><i style="background:var(--hot)"></i>Above 95%</span></div>
+      </div>
+      <div><h2 style="font-size:18px;margin:0 0 10px">What to do</h2><div id="actions"></div></div>
+    </div>
+  </section>
+
+  <!-- DEMAND -->
+  <section id="demand" hidden>
+    <h1 id="demTitle"></h1>
+    <p class="sub">LightGBM forecast on synthetic weekly volumes. Shaded band = 80% range; dashed = model's test on the last 12 actual weeks.</p>
+    <div class="ctl"><label>Measure<select id="measure"></select></label><span class="small" id="mape"></span></div>
+    <div class="panel"><div class="fig" id="fig"><svg id="svg"></svg></div></div>
+    <div class="panel">
+      <h2>Week-by-week plan</h2>
+      <p class="h" id="planNote"></p>
+      <div class="scroll"><table><thead id="planHead"></thead><tbody id="planBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- PAPERWORK -->
+  <section id="paper" hidden>
+    <h1 id="papTitle"></h1>
+    <p class="sub">Scanned delivery receipts read by AI and checked against the sales order. Low-confidence reads go to a person first. <span id="simNote"></span></p>
+    <div class="chips" id="filters"></div>
+    <div class="inbox"><div class="list" id="list"></div><div class="scan" id="scan"></div><div class="fields" id="fields"></div></div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Haulier scorecard (all sites, November receipts)</h2>
+      <p class="h">Flags follow the haulier agreement: on-time below 90% (HSA-01 §3), unsigned above 10% (HSA-01 §5), exceptions above network average. Two flags = shift peak-week volume.</p>
+      <div class="scroll"><table><thead><tr><th>Haulier</th><th>Trips</th><th>Exceptions</th><th>On-time</th><th>Unsigned</th><th>Shortage</th><th>Damage</th><th class="l">Action</th></tr></thead><tbody id="score"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" hidden>
+    <h1>Ask about volumes, hauliers, receipts or rules</h1>
+    <p class="sub">Figures come straight from the forecast, scorecard and receipts. Rules come from the SOP and agreements, with the section cited.</p>
+    <div class="askg">
+      <div class="panel">
+        <form id="askForm"><input type="text" id="q" autocomplete="off" placeholder="e.g. How many trucks does Calamba need the week of 14 Dec?"><button class="btn">Ask</button></form>
+        <div class="chips" id="presets" style="margin-top:10px"></div>
+        <div id="answer"></div>
+      </div>
+      <div class="panel"><h2>Sources</h2><div id="sources"><p class="h">Ask a question to see where each figure and rule comes from.</p></div></div>
+    </div>
+    <div class="panel"><h2>How well the Ask box works</h2><p class="h" id="evalNote"></p></div>
+  </section>
+</div></main>
+
+<script src="ask.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
+const wk=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const pct=x=>Math.round(x*100)+'%';
+const NAMES={orders:'Orders',pallets_in:'Pallets in',pallets_out:'Pallets out',trucks:'Outbound trucks'};
+const LABEL={shortage:'Shortage',damage:'Damage',late:'Late delivery',unsigned:'Unsigned DR'};
+const FIELD={header:'Printed header',quantities:'Handwritten quantities',time_received:'Time received',signature:'Signature',remarks:'Remarks'};
+let OPS,FC,X,CH,EV,ASK,LIVE=false,site='All sites',pfilter='all',current=null;
+const SITES=()=>Object.keys(OPS.truck_plan);
+const inSite=s=>site==='All sites'||s===site;
+const sitesSel=()=>site==='All sites'?SITES():[site];
+
+// ---------- tabs + site ----------
+function showTab(t){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['home','demand','paper','ask'].forEach(id=>$(id).hidden=id!==t);if(t==='demand')draw()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+// ---------- THIS WEEK ----------
+function renderHome(){
+  const ws=OPS.truck_plan['Calamba DC'].weeks.map(w=>w.week),first=ws[0],S=sitesSel();
+  const nw=S.map(s=>OPS.truck_plan[s].weeks[0]);
+  const over=S.filter(s=>OPS.truck_plan[s].weeks[0].capacity_use>.95);
+  const peaks=S.reduce((a,s)=>a+OPS.truck_plan[s].weeks.filter(w=>w.peak).length,0);
+  const open=S.reduce((a,s)=>{const o=OPS.open_items[s]||{};return {e:a.e+(o.exceptions||0),r:a.r+(o.review||0),x:a.x+(o.escalations||0)}},{e:0,r:0,x:0});
+  const wl=S.map(s=>OPS.workload[s][0]),saved=wl.reduce((a,w)=>a+w.manual_hours-w.ai_assisted_hours,0);
+  $('homeTitle').textContent=site==='All sites'
+    ?`Week of ${wk(first)}: ${over.length} of 4 sites over capacity, and Bayside's peak trucks need moving`
+    :`Week of ${wk(first)}: ${site} at ${pct(nw[0].capacity_use)} of capacity${nw[0].peak?', a peak week':''}`;
+  $('homeSub').textContent=`Forecast from the last actual week (${wk(OPS.last_actual_week)}), haulier scorecard and receipts from November. Synthetic data.`;
+  $('homeKpis').innerHTML=[
+    [fmt(nw.reduce((a,w)=>a+w.trucks,0)),'Outbound trucks next week'],
+    [fmt(nw.reduce((a,w)=>a+w.headcount,0)),'Warehouse staff needed'],
+    [site==='All sites'?`${over.length} of 4`:pct(nw[0].capacity_use),site==='All sites'?'Sites above 95% capacity':'Capacity used',over.length>0],
+    [peaks,'Peak weeks ahead (site-weeks)'],
+    [`${open.e} · ${open.r}`,'Open exceptions · in review'],
+    [`${Math.round(saved)} h`,'Paperwork hours saved next week'],
+  ].map(([b,s,w])=>`<div class="kpi${w?' warn':''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('grid').innerHTML='<span></span>'+ws.map(w=>`<span class="wk">${esc(wk(w))}</span>`).join('')+
+    SITES().map(s=>`<span class="sn ${inSite(s)?'':'dim'}">${esc(s)}</span>`+OPS.truck_plan[s].weeks.map(w=>{const u=w.capacity_use,c=u>.95?2:u>=.8?1:0;
+      return `<span class="cell c${c} ${inSite(s)?'':'dim'}" title="${esc(s)}, week of ${esc(wk(w.week))}: ${pct(u)} of capacity, ${w.trucks} trucks, ${w.headcount} staff">${Math.round(u*100)}</span>`}).join('')).join('');
+  renderActions();
+}
+function renderActions(){
+  const S=sitesSel(),cards=[];
+  const sc=OPS.scorecard,shift=Object.keys(sc).filter(h=>sc[h].action==='shift');
+  // 1. Capacity
+  const pk=S.flatMap(s=>OPS.truck_plan[s].weeks.filter(w=>w.peak).map(w=>({s,w}))).sort((a,b)=>b.w.capacity_use-a.w.capacity_use)[0];
+  if(pk)cards.push({w:1,t:`Plan for ${pk.s} at ${pct(pk.w.capacity_use)} the week of ${wk(pk.w.week)}`,p:`Forecast ${fmt(pk.w.pallet_moves)} pallet moves and ${pk.w.trucks} trucks; ${pk.w.headcount} staff needed. Book overflow space or move inbound to a quieter week.`,src:`Forecast · ${pk.s}`,tab:'demand'});
+  // 2. Haulier shift
+  shift.forEach(h=>{const moved=S.reduce((a,s)=>a+OPS.truck_plan[s].weeks.filter(w=>w.peak&&w.note).reduce((b,w)=>b+((w.baseline_trucks[h]||0)-(w.haulier_trucks[h]||0)),0),0);
+    const nw=S.reduce((a,s)=>a+OPS.truck_plan[s].weeks.filter(w=>w.peak&&w.note).length,0);
+    if(moved>0)cards.push({w:1,t:`Move ${moved} trucks away from ${h} across ${nw} peak site-weeks`,p:`${h} has exceptions on ${pct(sc[h].exception_rate)} of trips, on-time ${pct(sc[h].on_time_rate)}, unsigned ${pct(sc[h].unsigned_rate)}.`,src:'HSA-01 §3, §5',tab:'paper'})});
+  // 3. Haulier gap (surge limit hit)
+  const gap=S.map(s=>({s,n:OPS.truck_plan[s].weeks.filter(w=>w.note&&/stay/.test(w.note)).length})).filter(x=>x.n);
+  gap.forEach(g=>cards.push({w:1,t:`Find another haulier for ${g.s}`,p:`In ${g.n} peak weeks the other hauliers at ${g.s} are already at their surge limit, so some Bayside trucks have to stay.`,src:`Truck plan · ${g.s}`,tab:'demand'}));
+  // 4. Paperwork
+  const esc_=X.records.filter(r=>inSite(r.origin_site)&&r.escalate).length,rev=X.records.filter(r=>inSite(r.origin_site)&&r.status==='review').length;
+  if(esc_||rev)cards.push({w:0,t:`Clear ${rev} receipts in review${esc_?` and ${esc_} escalations`:''}`,p:'Low-confidence reads need a person before filing; escalations are shortages or damage above 10% of the shipment.',src:'SOP-DEL-01 §7',tab:'paper'});
+  $('actions').innerHTML=cards.slice(0,4).map(c=>`<div class="card ${c.w?'w':''}"><b>${esc(c.t)}</b><p>${esc(c.p)} <span class="cite">${esc(c.src)}</span></p><a href="#" data-go="${c.tab}">Open ${c.tab==='demand'?'demand & capacity':'delivery paperwork'} →</a></div>`).join('')||'<p class="h">Nothing needs action for this site.</p>';
+  $('actions').querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();showTab(a.dataset.go)});
+}
+
+// ---------- DEMAND ----------
+function renderDemand(){
+  const m=$('measure').value,s=FC.series[`${site}|All segments|${m}`];
+  const tot=s.forecast.reduce((a,r)=>a+r.model,0),prev=s.actual.slice(-12).reduce((a,r)=>a+r.actual,0),peak=s.forecast.reduce((a,r)=>r.model>a.model?r:a);
+  $('demTitle').textContent=`${NAMES[m]} ${tot>=prev?'up':'down'} ${Math.abs(Math.round((tot/prev-1)*100))}% over the next 12 weeks at ${site==='All sites'?'all sites':site}, peaking ${wk(peak.week)}`;
+  $('mape').textContent=`Test error ${s.mape_model}% vs ${s.mape_baseline}% for "same week last year"`;
+  const S=sitesSel(),H=Object.keys(OPS.scorecard);
+  const rows=OPS.truck_plan['Calamba DC'].weeks.map((_,i)=>{const ws=S.map(x=>OPS.truck_plan[x].weeks[i]);
+    const moves=ws.reduce((a,w)=>a+w.pallet_moves,0),capTot=S.reduce((a,x)=>a+ws[S.indexOf(x)].pallet_moves/ws[S.indexOf(x)].capacity_use,0);
+    const ht={};H.forEach(h=>ht[h]=ws.reduce((a,w)=>a+(w.haulier_trucks[h]||0),0));
+    return {week:ws[0].week,moves,use:moves/capTot,head:ws.reduce((a,w)=>a+w.headcount,0),trucks:ws.reduce((a,w)=>a+w.trucks,0),ht,notes:ws.map((w,j)=>w.note?`${S[j]}: ${w.note.replace(/^Peak week: /,'')}`:null).filter(Boolean)}});
+  $('planHead').innerHTML=`<tr><th>Week of</th><th>Pallet moves</th><th>Capacity</th><th>Staff</th><th>Trucks</th>${H.map(h=>`<th>${esc(h.split(' ')[0])}</th>`).join('')}<th class="l">Haulier change</th></tr>`;
+  $('planBody').innerHTML=rows.map(r=>`<tr class="${r.use>.95?'hot':''}"><td>${esc(wk(r.week))}</td><td>${fmt(r.moves)}</td><td>${pct(r.use)}</td><td>${r.head}</td><td>${r.trucks}</td>${H.map(h=>`<td>${r.ht[h]||'–'}</td>`).join('')}<td class="l">${esc(r.notes.join(' · ')||'–')}</td></tr>`).join('');
+  $('planNote').textContent=`Staff at ${OPS.assumptions.pallets_per_worker_week} pallet moves per person per week. Haulier split follows November trip shares; in weeks above 95% capacity, a haulier with two contract flags gives up to half its share, and others grow by at most ${Math.round(OPS.assumptions.haulier_rules.max_surge*100)}%.`;
+  draw();
+}
+function draw(){
+  if(!FC||$('demand').hidden)return;
+  const svg=$('svg'),W=svg.clientWidth,H=svg.clientHeight,s=FC.series[`${site}|All segments|${$('measure').value}`];
+  const pts=[...s.actual.map(r=>({w:r.week,a:r.actual})),...s.forecast.map(r=>({w:r.week,f:r.model,lo:r.p10,hi:r.p90}))];
+  const bt=Object.fromEntries(s.backtest.map(r=>[r.week,r.model]));
+  const L=54,R=16,T=16,B=30,n=pts.length;
+  const ymax=Math.max(...pts.map(p=>Math.max(p.a||0,p.hi||0,bt[p.w]||0)))*1.08,ymin=Math.min(...pts.map(p=>Math.min(p.a??Infinity,p.lo??Infinity)))*.85;
+  const x=i=>L+i*(W-L-R)/(n-1),y=v=>T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);
+  const step=10**Math.floor(Math.log10((ymax-ymin)/4)),st=[1,2,5].map(k=>k*step).find(k=>(ymax-ymin)/k<=5)||step*10,tk=[];
+  for(let v=Math.ceil(ymin/st)*st;v<ymax;v+=st)tk.push(v);
+  const fi=pts.findIndex(p=>p.f!=null),line=k=>pts.map((p,i)=>p[k]==null?null:`${x(i)},${y(p[k])}`).filter(Boolean).join(' ');
+  const band=pts.map((p,i)=>p.hi!=null?`${x(i)},${y(p.hi)}`:null).filter(Boolean).concat(pts.map((p,i)=>p.lo!=null?`${x(i)},${y(p.lo)}`:null).filter(Boolean).reverse()).join(' ');
+  const btl=pts.map((p,i)=>bt[p.w]!=null?`${x(i)},${y(bt[p.w])}`:null).filter(Boolean).join(' ');
+  const dec=pts.map((p,i)=>p.w.slice(5,7)==='12'?i:null).filter(v=>v!=null),runs=[];dec.forEach(i=>{const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])});
+  const months=pts.map((p,i)=>({i,d:p.w})).filter((p,k,a)=>k===0||p.d.slice(5,7)!==a[k-1].d.slice(5,7)),every=W<520?3:W<800?2:1;
+  svg.innerHTML=runs.map(([a,b],k)=>`<rect x="${x(a)}" y="${T}" width="${x(b)-x(a)}" height="${H-T-B}" fill="var(--soft)"/>${k===0?`<text x="${x(a)+4}" y="${T+14}">December peak</text>`:''}`).join('')+
+    tk.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toFixed(v%1000?1:0)+'k':v}</text>`).join('')+
+    months.filter((_,k)=>k%every===0).map(p=>`<text x="${x(p.i)}" y="${H-8}" text-anchor="middle">${new Date(p.d+'T00:00:00').toLocaleDateString('en-GB',{month:'short'})}${p.d.slice(5,7)==='01'?' '+p.d.slice(2,4):''}</text>`).join('')+
+    `<polygon points="${band}" fill="var(--band)" opacity=".8"/><line x1="${x(fi-.5)}" x2="${x(fi-.5)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${x(fi-.5)+6}" y="${H-B-8}">Forecast →</text>
+    <polyline points="${line('a')}" fill="none" stroke="var(--ink)" stroke-width="2"/><polyline points="${btl}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <polyline points="${x(fi-1)},${y(pts[fi-1].a)} ${line('f')}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+}
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
+
+// ---------- PAPERWORK ----------
+function renderPaper(){
+  const recs=X.records.filter(r=>inSite(r.origin_site)),c=s=>recs.filter(r=>r.status===s).length;
+  $('papTitle').textContent=`${c('exception')+c('review')} of ${recs.length} receipts need attention at ${site==='All sites'?'all sites':site}: ${c('exception')} exceptions, ${c('review')} for review`;
+  $('simNote').textContent=X.metrics.mode==='simulated'?'Demo: AI reads are simulated from known values; a live run measures real accuracy.':'';
+  const opts=[['all','All',recs.length],['exception','Exception',c('exception')],['review','Needs review',c('review')],['clean','Clean',c('clean')]];
+  $('filters').innerHTML=opts.map(([k,l,n])=>`<button class="chip" data-f="${k}" aria-pressed="${pfilter===k}">${l} · ${n}</button>`).join('');
+  $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{pfilter=b.dataset.f;renderPaper()});
+  const shown=recs.filter(r=>pfilter==='all'||r.status===pfilter);
+  $('list').innerHTML=shown.map(r=>`<button class="item" data-dr="${esc(r.dr_number)}" aria-current="${current===r.dr_number}"><b>${esc(r.dr_number)}</b><span class="pill p-${r.status}">${r.status==='review'?'Review':r.status==='exception'?'Exception':'Clean'}</span><small>${esc(r.consignee)} · ${esc(r.haulier)}</small></button>`).join('')||'<p class="h" style="padding:12px">No receipts.</p>';
+  $('list').querySelectorAll('.item').forEach(b=>b.onclick=()=>showDr(b.dataset.dr));
+  if(!shown.some(r=>r.dr_number===current))current=null;
+  showDr(current||shown[0]?.dr_number);
+  const sc=OPS.scorecard;
+  $('score').innerHTML=Object.entries(sc).sort((a,b)=>b[1].exception_rate-a[1].exception_rate).map(([h,s])=>`<tr><td>${esc(h)}</td><td>${s.trips}</td><td>${pct(s.exception_rate)}</td><td>${pct(s.on_time_rate)}</td><td>${pct(s.unsigned_rate)}</td><td>${s.shortage}</td><td>${s.damage}</td><td class="l"><span class="pill p-${s.action}">${s.action==='shift'?'Shift peak volume':s.action==='watch'?'Watch':'OK'}</span> <span class="small">${esc(s.flags.join('; '))}</span></td></tr>`).join('');
+}
+function showDr(dr){
+  current=dr;const r=X.records.find(x=>x.dr_number===dr);
+  if(!r){$('scan').innerHTML='';$('fields').innerHTML='';return}
+  $('list').querySelectorAll('.item').forEach(b=>b.setAttribute('aria-current',b.dataset.dr===dr));
+  $('scan').innerHTML=`<img src="${esc(r.scan.replace('../corpus/','../../doc-assistant/corpus/'))}" alt="Scanned delivery receipt ${esc(dr)}">`;
+  const cf=k=>`<span class="conf ${r.confidence[k]<.8?'low':''}">${Math.round(r.confidence[k]*100)}%</span>`;
+  const flags=[...r.low_confidence.map(k=>`<div class="flag r"><b>Check by hand:</b> ${FIELD[k]} read with ${Math.round(r.confidence[k]*100)}% confidence.</div>`),
+    ...r.exceptions.map(e=>`<div class="flag e"><b>${LABEL[e]}</b>${e==='late'?` · window ended ${esc(r.window_end)}`:''}</div>`),
+    r.escalate?`<div class="flag e"><b>Escalate:</b> ${r.affected_pct}% of shipped quantity affected (over 10%, SOP-DEL-01 §7).</div>`:'',
+    !r.exceptions.length&&!r.low_confidence.length?'<div class="flag c">Clean: matches the sales order, signed, on time.</div>':''].join('');
+  $('fields').innerHTML=`<div class="panel"><h2>What the AI read</h2>${flags}<table class="kv" style="margin-top:8px"><tbody>
+    <tr><td>DR / Sales order</td><td>${esc(r.dr_number)} / ${esc(r.sales_order)} ${cf('header')}</td></tr><tr><td>Client</td><td>${esc(r.client)}</td></tr>
+    <tr><td>Consignee</td><td>${esc(r.consignee)}</td></tr><tr><td>Haulier · site</td><td>${esc(r.haulier)} · ${esc(r.origin_site)}</td></tr>
+    <tr><td>Delivered</td><td>${esc(r.delivery_date)}, ${esc(r.time_received||'–')} ${cf('time_received')}</td></tr>
+    <tr><td>Signed by</td><td>${r.signed?esc(r.receiver_name):'<b>Not signed</b>'} ${cf('signature')}</td></tr>
+    <tr><td>Remarks</td><td>${r.remarks?`“${esc(r.remarks)}”`:'–'} ${cf('remarks')}</td></tr></tbody></table>
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Item</th><th>Shipped</th><th>Rec'd</th><th>Damaged</th></tr></thead><tbody>${r.items.map(i=>`<tr><td>${esc(i.sku)}</td><td>${i.qty_expected}</td><td>${i.qty_received<i.qty_expected?`<b>${i.qty_received}</b>`:i.qty_received}</td><td>${i.qty_damaged?`<b>${i.qty_damaged}</b>`:'–'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small" style="margin-top:8px">Ask about it: <a href="#" data-q="What should we do about ${esc(r.dr_number)}?">What should we do about ${esc(r.dr_number)}?</a></p></div>`;
+  $('fields').querySelector('[data-q]').onclick=e=>{e.preventDefault();showTab('ask');$('q').value=e.target.dataset.q;ask(e.target.dataset.q)};
+}
+
+// ---------- ASK ----------
+const PRESETS=['How many trucks does Calamba need the week of 14 Dec?','Should we move trucks away from Bayside at Cebu in peak weeks?','What should we do about DR-240156?','How many delivery receipts will Calamba process next week, and how many hours with AI?','Can the driver leave goods with the security guard?','Which are the peak weeks for Davao?'];
+$('presets').innerHTML=PRESETS.map(p=>`<button class="chip" type="button">${esc(p)}</button>`).join('');
+$('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
+$('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)ask(q)});
+const ROUTE={data:'Answered from data: forecast, truck plan, scorecard',rules:'Answered from the SOP and agreements',both:'Answered from data and the SOP',receipt:'Answered from the receipt and the rules that apply'};
+async function ask(q){
+  const a=ASK.ask(q);
+  const list=`<ol class="facts">${a.facts.map(f=>`<li>${esc(f.text)}${f.source?` <span class="cite">${esc(f.source)}</span>`:''}</li>`).join('')}</ol>`;
+  let html=`<p class="route">${esc(ROUTE[a.route.kind])}</p>`;
+  if(LIVE){$('answer').innerHTML=html+'<p class="small">Asking Claude…</p>';
+    try{const r=await fetch('/api/compose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,facts:a.facts,passages:a.passages.map(p=>({id:p.id,section:p.section,text:p.text}))})}).then(r=>r.json());
+      html+=r.answer?`<div class="answer">${esc(r.answer)}</div><details style="margin-top:10px"><summary class="small">Facts Claude was given</summary>${list}</details>`:`<p class="small">${esc(r.error)} Showing the facts instead.</p>${list}`;
+    }catch(e){html+=`<p class="small">Live server unreachable; showing the facts.</p>${list}`}}
+  else html+=list+'<p class="small">Demo mode: facts and rules shown as found, without a language model. Live mode has Claude write them into an answer, without changing any figure.</p>';
+  $('answer').innerHTML=html;
+  const src=[...new Set(a.facts.filter(f=>f.source).map(f=>f.source))].map(x=>`<div class="src"><b>${esc(x)}</b></div>`).join('');
+  $('sources').innerHTML=(a.passages.length?a.passages.map(p=>`<div class="src"><b>${esc(p.id)} · ${esc(p.section)}</b><p>${esc(p.text.slice(0,240))}${p.text.length>240?'…':''}</p></div>`).join(''):'')+(a.passages.length?'':src)||'<p class="h">No sources.</p>';
+}
+
+// ---------- boot ----------
+const site0=()=>{$('site').innerHTML=['All sites',...SITES()].map(s=>`<option>${esc(s)}</option>`).join('');$('site').onchange=()=>{site=$('site').value;renderAll()}};
+function renderAll(){renderHome();renderDemand();renderPaper()}
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+Promise.all([J('data/ops_summary.json'),J('../../data/forecast_output.json'),J('../../doc-assistant/app/data/extractions.json'),J('../../doc-assistant/app/data/chunks.json'),J('data/ask_eval.json')]).then(([o,f,x,c,e])=>{
+  OPS=o;FC=f;X=x;CH=c;EV=e;ASK=OpsAsk.create({ops:o,chunks:c,records:x.records});
+  site0();$('measure').innerHTML=f.measures.map(m=>`<option value="${m}">${NAMES[m]}</option>`).join('');$('measure').value='trucks';$('measure').onchange=renderDemand;
+  $('evalNote').textContent=`Tested on ${e.data.n} number questions: routed correctly ${e.data.routed}/${e.data.n}, exact figure ${e.data.correct}/${e.data.n}. On ${e.rules.n} rule questions: right section in the top 3 for ${e.rules.found_top3}/${e.rules.n}. The miss is keyword search not linking "sign" to "signature"; embeddings would fix it.`;
+  renderAll();
+  fetch('/api/health').then(r=>r.ok?r.json():null).then(h=>{if(h&&h.live){LIVE=true;$('mode').textContent='Live · '+h.model}}).catch(()=>{});
+}).catch(err=>{$('homeTitle').textContent='Could not load data: '+err.message;$('homeSub').textContent='Serve the repository root (python3 -m http.server) and open /ops-assistant/app/.'});
+}
+</script>
