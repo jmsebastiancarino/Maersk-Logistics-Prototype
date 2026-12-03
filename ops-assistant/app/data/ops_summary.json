@@ -1,0 +1,1475 @@
+{
+ "note": "Synthetic data. Haulier rates come from 48 sample receipts (Nov 2026).",
+ "last_actual_week": "2026-11-23",
+ "assumptions": {
+  "pallets_per_worker_week": 240,
+  "truck_slots_per_dock_week": 60,
+  "pallets_per_truck": 22,
+  "drops_per_truck": 2,
+  "peak_capacity_threshold": 0.95,
+  "haulier_rules": {
+   "min_on_time": 0.9,
+   "max_unsigned": 0.1,
+   "flags_to_shift": 2,
+   "peak_share_cut": 0.5,
+   "source": "HSA-01 \u00a73 (on-time), \u00a75 (unsigned)",
+   "max_surge": 0.5
+  },
+  "paperwork_minutes": {
+   "manual_per_dr": 6,
+   "ai_clean_per_dr": 1,
+   "ai_review_per_dr": 5
+  },
+  "network_exception_rate": 0.2,
+  "review_rate": 0.062
+ },
+ "scorecard": {
+  "Northline Trucking": {
+   "trips": 16,
+   "exception_rate": 0.125,
+   "on_time_rate": 0.875,
+   "unsigned_rate": 0.0,
+   "shortage": 0,
+   "damage": 1,
+   "late": 2,
+   "unsigned": 0,
+   "review_rate": 0.0,
+   "by_site": {
+    "Calamba DC": 6,
+    "Manila North": 10
+   },
+   "flags": [
+    "On-time 88% is below 90% (HSA-01 \u00a73)"
+   ],
+   "action": "watch"
+  },
+  "Islas Freight": {
+   "trips": 37,
+   "exception_rate": 0.135,
+   "on_time_rate": 0.946,
+   "unsigned_rate": 0.027,
+   "shortage": 1,
+   "damage": 1,
+   "late": 2,
+   "unsigned": 1,
+   "review_rate": 0.081,
+   "by_site": {
+    "Davao": 12,
+    "Manila North": 14,
+    "Calamba DC": 8,
+    "Cebu": 3
+   },
+   "flags": [],
+   "action": "ok"
+  },
+  "Bayside Haulage": {
+   "trips": 27,
+   "exception_rate": 0.333,
+   "on_time_rate": 0.852,
+   "unsigned_rate": 0.111,
+   "shortage": 2,
+   "damage": 5,
+   "late": 4,
+   "unsigned": 3,
+   "review_rate": 0.074,
+   "by_site": {
+    "Cebu": 10,
+    "Calamba DC": 10,
+    "Manila North": 7
+   },
+   "flags": [
+    "On-time 85% is below 90% (HSA-01 \u00a73)",
+    "Unsigned receipts 11% are above 10% (HSA-01 \u00a75)",
+    "Exception rate 33% is above the network average 20%"
+   ],
+   "action": "shift"
+  }
+ },
+ "truck_plan": {
+  "Calamba DC": {
+   "shares": {
+    "Bayside Haulage": 0.417,
+    "Northline Trucking": 0.25,
+    "Islas Freight": 0.333
+   },
+   "weeks": [
+    {
+     "week": "2026-11-30",
+     "trucks": 228,
+     "pallet_moves": 9875,
+     "capacity_use": 1.039,
+     "headcount": 42,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 48,
+      "Northline Trucking": 77,
+      "Islas Freight": 103
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 95,
+      "Northline Trucking": 57,
+      "Islas Freight": 76
+     },
+     "expected_exceptions": 79.0,
+     "baseline_exceptions": 98.0,
+     "note": "Peak week: move 48 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-07",
+     "trucks": 245,
+     "pallet_moves": 10287,
+     "capacity_use": 1.083,
+     "headcount": 43,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 51,
+      "Northline Trucking": 83,
+      "Islas Freight": 111
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 102,
+      "Northline Trucking": 61,
+      "Islas Freight": 82
+     },
+     "expected_exceptions": 84.7,
+     "baseline_exceptions": 105.3,
+     "note": "Peak week: move 51 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-14",
+     "trucks": 260,
+     "pallet_moves": 10564,
+     "capacity_use": 1.112,
+     "headcount": 45,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 54,
+      "Northline Trucking": 88,
+      "Islas Freight": 118
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 108,
+      "Northline Trucking": 65,
+      "Islas Freight": 87
+     },
+     "expected_exceptions": 89.8,
+     "baseline_exceptions": 111.7,
+     "note": "Peak week: move 54 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-21",
+     "trucks": 246,
+     "pallet_moves": 8806,
+     "capacity_use": 0.927,
+     "headcount": 37,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 103,
+      "Northline Trucking": 62,
+      "Islas Freight": 82
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 103,
+      "Northline Trucking": 62,
+      "Islas Freight": 82
+     },
+     "expected_exceptions": 106.2,
+     "baseline_exceptions": 106.2,
+     "note": null
+    },
+    {
+     "week": "2026-12-28",
+     "trucks": 255,
+     "pallet_moves": 9020,
+     "capacity_use": 0.949,
+     "headcount": 38,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 106,
+      "Northline Trucking": 64,
+      "Islas Freight": 85
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 106,
+      "Northline Trucking": 64,
+      "Islas Freight": 85
+     },
+     "expected_exceptions": 109.5,
+     "baseline_exceptions": 109.5,
+     "note": null
+    },
+    {
+     "week": "2027-01-04",
+     "trucks": 174,
+     "pallet_moves": 7546,
+     "capacity_use": 0.794,
+     "headcount": 32,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 73,
+      "Northline Trucking": 44,
+      "Islas Freight": 58
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 73,
+      "Northline Trucking": 44,
+      "Islas Freight": 58
+     },
+     "expected_exceptions": 75.3,
+     "baseline_exceptions": 75.3,
+     "note": null
+    },
+    {
+     "week": "2027-01-11",
+     "trucks": 176,
+     "pallet_moves": 7841,
+     "capacity_use": 0.825,
+     "headcount": 33,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 73,
+      "Northline Trucking": 44,
+      "Islas Freight": 59
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 73,
+      "Northline Trucking": 44,
+      "Islas Freight": 59
+     },
+     "expected_exceptions": 75.5,
+     "baseline_exceptions": 75.5,
+     "note": null
+    },
+    {
+     "week": "2027-01-18",
+     "trucks": 177,
+     "pallet_moves": 7710,
+     "capacity_use": 0.812,
+     "headcount": 33,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 74,
+      "Northline Trucking": 44,
+      "Islas Freight": 59
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 74,
+      "Northline Trucking": 44,
+      "Islas Freight": 59
+     },
+     "expected_exceptions": 76.2,
+     "baseline_exceptions": 76.2,
+     "note": null
+    },
+    {
+     "week": "2027-01-25",
+     "trucks": 198,
+     "pallet_moves": 8562,
+     "capacity_use": 0.901,
+     "headcount": 36,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 83,
+      "Northline Trucking": 50,
+      "Islas Freight": 66
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 83,
+      "Northline Trucking": 50,
+      "Islas Freight": 66
+     },
+     "expected_exceptions": 85.6,
+     "baseline_exceptions": 85.6,
+     "note": null
+    },
+    {
+     "week": "2027-02-01",
+     "trucks": 168,
+     "pallet_moves": 7419,
+     "capacity_use": 0.781,
+     "headcount": 31,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 70,
+      "Northline Trucking": 42,
+      "Islas Freight": 56
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 70,
+      "Northline Trucking": 42,
+      "Islas Freight": 56
+     },
+     "expected_exceptions": 72.2,
+     "baseline_exceptions": 72.2,
+     "note": null
+    },
+    {
+     "week": "2027-02-08",
+     "trucks": 203,
+     "pallet_moves": 8701,
+     "capacity_use": 0.916,
+     "headcount": 37,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 85,
+      "Northline Trucking": 51,
+      "Islas Freight": 68
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 85,
+      "Northline Trucking": 51,
+      "Islas Freight": 68
+     },
+     "expected_exceptions": 87.7,
+     "baseline_exceptions": 87.7,
+     "note": null
+    },
+    {
+     "week": "2027-02-15",
+     "trucks": 192,
+     "pallet_moves": 8324,
+     "capacity_use": 0.876,
+     "headcount": 35,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 80,
+      "Northline Trucking": 48,
+      "Islas Freight": 64
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 80,
+      "Northline Trucking": 48,
+      "Islas Freight": 64
+     },
+     "expected_exceptions": 82.6,
+     "baseline_exceptions": 82.6,
+     "note": null
+    }
+   ]
+  },
+  "Manila North": {
+   "shares": {
+    "Bayside Haulage": 0.226,
+    "Islas Freight": 0.452,
+    "Northline Trucking": 0.323
+   },
+   "weeks": [
+    {
+     "week": "2026-11-30",
+     "trucks": 164,
+     "pallet_moves": 7342,
+     "capacity_use": 1.112,
+     "headcount": 31,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 19,
+      "Islas Freight": 85,
+      "Northline Trucking": 61
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 37,
+      "Islas Freight": 74,
+      "Northline Trucking": 53
+     },
+     "expected_exceptions": 50.9,
+     "baseline_exceptions": 57.9,
+     "note": "Peak week: move 19 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-07",
+     "trucks": 175,
+     "pallet_moves": 7232,
+     "capacity_use": 1.096,
+     "headcount": 31,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 20,
+      "Islas Freight": 91,
+      "Northline Trucking": 65
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 40,
+      "Islas Freight": 79,
+      "Northline Trucking": 57
+     },
+     "expected_exceptions": 54.1,
+     "baseline_exceptions": 62.2,
+     "note": "Peak week: move 20 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-14",
+     "trucks": 206,
+     "pallet_moves": 7647,
+     "capacity_use": 1.159,
+     "headcount": 32,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 23,
+      "Islas Freight": 107,
+      "Northline Trucking": 76
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 47,
+      "Islas Freight": 93,
+      "Northline Trucking": 67
+     },
+     "expected_exceptions": 63.2,
+     "baseline_exceptions": 73.2,
+     "note": "Peak week: move 23 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2026-12-21",
+     "trucks": 178,
+     "pallet_moves": 6252,
+     "capacity_use": 0.947,
+     "headcount": 27,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 40,
+      "Islas Freight": 80,
+      "Northline Trucking": 57
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 40,
+      "Islas Freight": 80,
+      "Northline Trucking": 57
+     },
+     "expected_exceptions": 62.5,
+     "baseline_exceptions": 62.5,
+     "note": null
+    },
+    {
+     "week": "2026-12-28",
+     "trucks": 182,
+     "pallet_moves": 6507,
+     "capacity_use": 0.986,
+     "headcount": 28,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 21,
+      "Islas Freight": 94,
+      "Northline Trucking": 67
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 41,
+      "Islas Freight": 82,
+      "Northline Trucking": 59
+     },
+     "expected_exceptions": 56.1,
+     "baseline_exceptions": 64.2,
+     "note": "Peak week: move 21 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2027-01-04",
+     "trucks": 124,
+     "pallet_moves": 5423,
+     "capacity_use": 0.822,
+     "headcount": 23,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 28,
+      "Islas Freight": 56,
+      "Northline Trucking": 40
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 28,
+      "Islas Freight": 56,
+      "Northline Trucking": 40
+     },
+     "expected_exceptions": 43.8,
+     "baseline_exceptions": 43.8,
+     "note": null
+    },
+    {
+     "week": "2027-01-11",
+     "trucks": 130,
+     "pallet_moves": 5588,
+     "capacity_use": 0.847,
+     "headcount": 24,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 29,
+      "Islas Freight": 59,
+      "Northline Trucking": 42
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 29,
+      "Islas Freight": 59,
+      "Northline Trucking": 42
+     },
+     "expected_exceptions": 45.7,
+     "baseline_exceptions": 45.7,
+     "note": null
+    },
+    {
+     "week": "2027-01-18",
+     "trucks": 128,
+     "pallet_moves": 5556,
+     "capacity_use": 0.842,
+     "headcount": 24,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 29,
+      "Islas Freight": 58,
+      "Northline Trucking": 41
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 29,
+      "Islas Freight": 58,
+      "Northline Trucking": 41
+     },
+     "expected_exceptions": 45.2,
+     "baseline_exceptions": 45.2,
+     "note": null
+    },
+    {
+     "week": "2027-01-25",
+     "trucks": 137,
+     "pallet_moves": 6130,
+     "capacity_use": 0.929,
+     "headcount": 26,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 31,
+      "Islas Freight": 62,
+      "Northline Trucking": 44
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 31,
+      "Islas Freight": 62,
+      "Northline Trucking": 44
+     },
+     "expected_exceptions": 48.4,
+     "baseline_exceptions": 48.4,
+     "note": null
+    },
+    {
+     "week": "2027-02-01",
+     "trucks": 126,
+     "pallet_moves": 5375,
+     "capacity_use": 0.814,
+     "headcount": 23,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 28,
+      "Islas Freight": 57,
+      "Northline Trucking": 41
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 28,
+      "Islas Freight": 57,
+      "Northline Trucking": 41
+     },
+     "expected_exceptions": 44.3,
+     "baseline_exceptions": 44.3,
+     "note": null
+    },
+    {
+     "week": "2027-02-08",
+     "trucks": 153,
+     "pallet_moves": 6418,
+     "capacity_use": 0.972,
+     "headcount": 27,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 17,
+      "Islas Freight": 79,
+      "Northline Trucking": 57
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 35,
+      "Islas Freight": 69,
+      "Northline Trucking": 49
+     },
+     "expected_exceptions": 46.9,
+     "baseline_exceptions": 54.2,
+     "note": "Peak week: move 17 trucks from Bayside Haulage"
+    },
+    {
+     "week": "2027-02-15",
+     "trucks": 140,
+     "pallet_moves": 6034,
+     "capacity_use": 0.914,
+     "headcount": 26,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 32,
+      "Islas Freight": 63,
+      "Northline Trucking": 45
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 32,
+      "Islas Freight": 63,
+      "Northline Trucking": 45
+     },
+     "expected_exceptions": 49.6,
+     "baseline_exceptions": 49.6,
+     "note": null
+    }
+   ]
+  },
+  "Cebu": {
+   "shares": {
+    "Bayside Haulage": 0.769,
+    "Islas Freight": 0.231
+   },
+   "weeks": [
+    {
+     "week": "2026-11-30",
+     "trucks": 108,
+     "pallet_moves": 4790,
+     "capacity_use": 1.141,
+     "headcount": 20,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 71,
+      "Islas Freight": 37
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 83,
+      "Islas Freight": 25
+     },
+     "expected_exceptions": 57.3,
+     "baseline_exceptions": 62.0,
+     "note": "Peak week: move 12 trucks from Bayside Haulage; others at surge limit, 29 trucks stay"
+    },
+    {
+     "week": "2026-12-07",
+     "trucks": 115,
+     "pallet_moves": 4637,
+     "capacity_use": 1.104,
+     "headcount": 20,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 75,
+      "Islas Freight": 40
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 88,
+      "Islas Freight": 27
+     },
+     "expected_exceptions": 60.8,
+     "baseline_exceptions": 65.9,
+     "note": "Peak week: move 13 trucks from Bayside Haulage; others at surge limit, 31 trucks stay"
+    },
+    {
+     "week": "2026-12-14",
+     "trucks": 127,
+     "pallet_moves": 4908,
+     "capacity_use": 1.169,
+     "headcount": 21,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 83,
+      "Islas Freight": 44
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 98,
+      "Islas Freight": 29
+     },
+     "expected_exceptions": 67.2,
+     "baseline_exceptions": 73.1,
+     "note": "Peak week: move 15 trucks from Bayside Haulage; others at surge limit, 34 trucks stay"
+    },
+    {
+     "week": "2026-12-21",
+     "trucks": 116,
+     "pallet_moves": 3985,
+     "capacity_use": 0.949,
+     "headcount": 17,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 89,
+      "Islas Freight": 27
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 89,
+      "Islas Freight": 27
+     },
+     "expected_exceptions": 66.6,
+     "baseline_exceptions": 66.6,
+     "note": null
+    },
+    {
+     "week": "2026-12-28",
+     "trucks": 120,
+     "pallet_moves": 4183,
+     "capacity_use": 0.996,
+     "headcount": 18,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 78,
+      "Islas Freight": 42
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 92,
+      "Islas Freight": 28
+     },
+     "expected_exceptions": 63.3,
+     "baseline_exceptions": 68.8,
+     "note": "Peak week: move 14 trucks from Bayside Haulage; others at surge limit, 32 trucks stay"
+    },
+    {
+     "week": "2027-01-04",
+     "trucks": 85,
+     "pallet_moves": 3722,
+     "capacity_use": 0.886,
+     "headcount": 16,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 65,
+      "Islas Freight": 20
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 65,
+      "Islas Freight": 20
+     },
+     "expected_exceptions": 48.7,
+     "baseline_exceptions": 48.7,
+     "note": null
+    },
+    {
+     "week": "2027-01-11",
+     "trucks": 87,
+     "pallet_moves": 3837,
+     "capacity_use": 0.913,
+     "headcount": 16,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 67,
+      "Islas Freight": 20
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 67,
+      "Islas Freight": 20
+     },
+     "expected_exceptions": 50.0,
+     "baseline_exceptions": 50.0,
+     "note": null
+    },
+    {
+     "week": "2027-01-18",
+     "trucks": 91,
+     "pallet_moves": 3664,
+     "capacity_use": 0.872,
+     "headcount": 16,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 70,
+      "Islas Freight": 21
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 70,
+      "Islas Freight": 21
+     },
+     "expected_exceptions": 52.3,
+     "baseline_exceptions": 52.3,
+     "note": null
+    },
+    {
+     "week": "2027-01-25",
+     "trucks": 93,
+     "pallet_moves": 3923,
+     "capacity_use": 0.934,
+     "headcount": 17,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 72,
+      "Islas Freight": 21
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 72,
+      "Islas Freight": 21
+     },
+     "expected_exceptions": 53.6,
+     "baseline_exceptions": 53.6,
+     "note": null
+    },
+    {
+     "week": "2027-02-01",
+     "trucks": 79,
+     "pallet_moves": 3408,
+     "capacity_use": 0.812,
+     "headcount": 15,
+     "peak": false,
+     "haulier_trucks": {
+      "Bayside Haulage": 61,
+      "Islas Freight": 18
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 61,
+      "Islas Freight": 18
+     },
+     "expected_exceptions": 45.5,
+     "baseline_exceptions": 45.5,
+     "note": null
+    },
+    {
+     "week": "2027-02-08",
+     "trucks": 101,
+     "pallet_moves": 4152,
+     "capacity_use": 0.989,
+     "headcount": 18,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 66,
+      "Islas Freight": 35
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 78,
+      "Islas Freight": 23
+     },
+     "expected_exceptions": 53.4,
+     "baseline_exceptions": 58.2,
+     "note": "Peak week: move 12 trucks from Bayside Haulage; others at surge limit, 27 trucks stay"
+    },
+    {
+     "week": "2027-02-15",
+     "trucks": 94,
+     "pallet_moves": 4114,
+     "capacity_use": 0.98,
+     "headcount": 18,
+     "peak": true,
+     "haulier_trucks": {
+      "Bayside Haulage": 61,
+      "Islas Freight": 33
+     },
+     "baseline_trucks": {
+      "Bayside Haulage": 72,
+      "Islas Freight": 22
+     },
+     "expected_exceptions": 49.5,
+     "baseline_exceptions": 53.9,
+     "note": "Peak week: move 11 trucks from Bayside Haulage; others at surge limit, 25 trucks stay"
+    }
+   ]
+  },
+  "Davao": {
+   "shares": {
+    "Islas Freight": 1.0
+   },
+   "weeks": [
+    {
+     "week": "2026-11-30",
+     "trucks": 71,
+     "pallet_moves": 2976,
+     "capacity_use": 1.026,
+     "headcount": 13,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 71
+     },
+     "baseline_trucks": {
+      "Islas Freight": 71
+     },
+     "expected_exceptions": 19.2,
+     "baseline_exceptions": 19.2,
+     "note": null
+    },
+    {
+     "week": "2026-12-07",
+     "trucks": 77,
+     "pallet_moves": 3070,
+     "capacity_use": 1.059,
+     "headcount": 13,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 77
+     },
+     "baseline_trucks": {
+      "Islas Freight": 77
+     },
+     "expected_exceptions": 20.8,
+     "baseline_exceptions": 20.8,
+     "note": null
+    },
+    {
+     "week": "2026-12-14",
+     "trucks": 83,
+     "pallet_moves": 3187,
+     "capacity_use": 1.099,
+     "headcount": 14,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 83
+     },
+     "baseline_trucks": {
+      "Islas Freight": 83
+     },
+     "expected_exceptions": 22.4,
+     "baseline_exceptions": 22.4,
+     "note": null
+    },
+    {
+     "week": "2026-12-21",
+     "trucks": 76,
+     "pallet_moves": 2504,
+     "capacity_use": 0.863,
+     "headcount": 11,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 76
+     },
+     "baseline_trucks": {
+      "Islas Freight": 76
+     },
+     "expected_exceptions": 20.5,
+     "baseline_exceptions": 20.5,
+     "note": null
+    },
+    {
+     "week": "2026-12-28",
+     "trucks": 81,
+     "pallet_moves": 2776,
+     "capacity_use": 0.957,
+     "headcount": 12,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 81
+     },
+     "baseline_trucks": {
+      "Islas Freight": 81
+     },
+     "expected_exceptions": 21.9,
+     "baseline_exceptions": 21.9,
+     "note": null
+    },
+    {
+     "week": "2027-01-04",
+     "trucks": 57,
+     "pallet_moves": 2389,
+     "capacity_use": 0.824,
+     "headcount": 10,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 57
+     },
+     "baseline_trucks": {
+      "Islas Freight": 57
+     },
+     "expected_exceptions": 15.4,
+     "baseline_exceptions": 15.4,
+     "note": null
+    },
+    {
+     "week": "2027-01-11",
+     "trucks": 60,
+     "pallet_moves": 2620,
+     "capacity_use": 0.903,
+     "headcount": 11,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 60
+     },
+     "baseline_trucks": {
+      "Islas Freight": 60
+     },
+     "expected_exceptions": 16.2,
+     "baseline_exceptions": 16.2,
+     "note": null
+    },
+    {
+     "week": "2027-01-18",
+     "trucks": 57,
+     "pallet_moves": 2441,
+     "capacity_use": 0.842,
+     "headcount": 11,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 57
+     },
+     "baseline_trucks": {
+      "Islas Freight": 57
+     },
+     "expected_exceptions": 15.4,
+     "baseline_exceptions": 15.4,
+     "note": null
+    },
+    {
+     "week": "2027-01-25",
+     "trucks": 65,
+     "pallet_moves": 2857,
+     "capacity_use": 0.985,
+     "headcount": 12,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 65
+     },
+     "baseline_trucks": {
+      "Islas Freight": 65
+     },
+     "expected_exceptions": 17.6,
+     "baseline_exceptions": 17.6,
+     "note": null
+    },
+    {
+     "week": "2027-02-01",
+     "trucks": 59,
+     "pallet_moves": 2308,
+     "capacity_use": 0.796,
+     "headcount": 10,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 59
+     },
+     "baseline_trucks": {
+      "Islas Freight": 59
+     },
+     "expected_exceptions": 15.9,
+     "baseline_exceptions": 15.9,
+     "note": null
+    },
+    {
+     "week": "2027-02-08",
+     "trucks": 73,
+     "pallet_moves": 2826,
+     "capacity_use": 0.975,
+     "headcount": 12,
+     "peak": true,
+     "haulier_trucks": {
+      "Islas Freight": 73
+     },
+     "baseline_trucks": {
+      "Islas Freight": 73
+     },
+     "expected_exceptions": 19.7,
+     "baseline_exceptions": 19.7,
+     "note": null
+    },
+    {
+     "week": "2027-02-15",
+     "trucks": 65,
+     "pallet_moves": 2653,
+     "capacity_use": 0.915,
+     "headcount": 12,
+     "peak": false,
+     "haulier_trucks": {
+      "Islas Freight": 65
+     },
+     "baseline_trucks": {
+      "Islas Freight": 65
+     },
+     "expected_exceptions": 17.6,
+     "baseline_exceptions": 17.6,
+     "note": null
+    }
+   ]
+  }
+ },
+ "workload": {
+  "Calamba DC": [
+   {
+    "week": "2026-11-30",
+    "receipts": 456,
+    "expected_exceptions": 79.0,
+    "review_items": 28,
+    "manual_hours": 45.6,
+    "ai_assisted_hours": 9.5
+   },
+   {
+    "week": "2026-12-07",
+    "receipts": 490,
+    "expected_exceptions": 84.7,
+    "review_items": 31,
+    "manual_hours": 49.0,
+    "ai_assisted_hours": 10.2
+   },
+   {
+    "week": "2026-12-14",
+    "receipts": 520,
+    "expected_exceptions": 89.8,
+    "review_items": 32,
+    "manual_hours": 52.0,
+    "ai_assisted_hours": 10.8
+   },
+   {
+    "week": "2026-12-21",
+    "receipts": 492,
+    "expected_exceptions": 106.2,
+    "review_items": 31,
+    "manual_hours": 49.2,
+    "ai_assisted_hours": 10.2
+   },
+   {
+    "week": "2026-12-28",
+    "receipts": 510,
+    "expected_exceptions": 109.5,
+    "review_items": 32,
+    "manual_hours": 51.0,
+    "ai_assisted_hours": 10.6
+   },
+   {
+    "week": "2027-01-04",
+    "receipts": 348,
+    "expected_exceptions": 75.3,
+    "review_items": 22,
+    "manual_hours": 34.8,
+    "ai_assisted_hours": 7.2
+   },
+   {
+    "week": "2027-01-11",
+    "receipts": 352,
+    "expected_exceptions": 75.5,
+    "review_items": 22,
+    "manual_hours": 35.2,
+    "ai_assisted_hours": 7.3
+   },
+   {
+    "week": "2027-01-18",
+    "receipts": 354,
+    "expected_exceptions": 76.2,
+    "review_items": 22,
+    "manual_hours": 35.4,
+    "ai_assisted_hours": 7.4
+   },
+   {
+    "week": "2027-01-25",
+    "receipts": 396,
+    "expected_exceptions": 85.6,
+    "review_items": 25,
+    "manual_hours": 39.6,
+    "ai_assisted_hours": 8.2
+   },
+   {
+    "week": "2027-02-01",
+    "receipts": 336,
+    "expected_exceptions": 72.2,
+    "review_items": 21,
+    "manual_hours": 33.6,
+    "ai_assisted_hours": 7.0
+   },
+   {
+    "week": "2027-02-08",
+    "receipts": 406,
+    "expected_exceptions": 87.7,
+    "review_items": 25,
+    "manual_hours": 40.6,
+    "ai_assisted_hours": 8.5
+   },
+   {
+    "week": "2027-02-15",
+    "receipts": 384,
+    "expected_exceptions": 82.6,
+    "review_items": 24,
+    "manual_hours": 38.4,
+    "ai_assisted_hours": 8.0
+   }
+  ],
+  "Manila North": [
+   {
+    "week": "2026-11-30",
+    "receipts": 328,
+    "expected_exceptions": 50.9,
+    "review_items": 20,
+    "manual_hours": 32.8,
+    "ai_assisted_hours": 6.8
+   },
+   {
+    "week": "2026-12-07",
+    "receipts": 350,
+    "expected_exceptions": 54.1,
+    "review_items": 22,
+    "manual_hours": 35.0,
+    "ai_assisted_hours": 7.3
+   },
+   {
+    "week": "2026-12-14",
+    "receipts": 412,
+    "expected_exceptions": 63.2,
+    "review_items": 26,
+    "manual_hours": 41.2,
+    "ai_assisted_hours": 8.6
+   },
+   {
+    "week": "2026-12-21",
+    "receipts": 356,
+    "expected_exceptions": 62.5,
+    "review_items": 22,
+    "manual_hours": 35.6,
+    "ai_assisted_hours": 7.4
+   },
+   {
+    "week": "2026-12-28",
+    "receipts": 364,
+    "expected_exceptions": 56.1,
+    "review_items": 23,
+    "manual_hours": 36.4,
+    "ai_assisted_hours": 7.6
+   },
+   {
+    "week": "2027-01-04",
+    "receipts": 248,
+    "expected_exceptions": 43.8,
+    "review_items": 16,
+    "manual_hours": 24.8,
+    "ai_assisted_hours": 5.2
+   },
+   {
+    "week": "2027-01-11",
+    "receipts": 260,
+    "expected_exceptions": 45.7,
+    "review_items": 16,
+    "manual_hours": 26.0,
+    "ai_assisted_hours": 5.4
+   },
+   {
+    "week": "2027-01-18",
+    "receipts": 256,
+    "expected_exceptions": 45.2,
+    "review_items": 16,
+    "manual_hours": 25.6,
+    "ai_assisted_hours": 5.3
+   },
+   {
+    "week": "2027-01-25",
+    "receipts": 274,
+    "expected_exceptions": 48.4,
+    "review_items": 17,
+    "manual_hours": 27.4,
+    "ai_assisted_hours": 5.7
+   },
+   {
+    "week": "2027-02-01",
+    "receipts": 252,
+    "expected_exceptions": 44.3,
+    "review_items": 16,
+    "manual_hours": 25.2,
+    "ai_assisted_hours": 5.2
+   },
+   {
+    "week": "2027-02-08",
+    "receipts": 306,
+    "expected_exceptions": 46.9,
+    "review_items": 19,
+    "manual_hours": 30.6,
+    "ai_assisted_hours": 6.4
+   },
+   {
+    "week": "2027-02-15",
+    "receipts": 280,
+    "expected_exceptions": 49.6,
+    "review_items": 18,
+    "manual_hours": 28.0,
+    "ai_assisted_hours": 5.8
+   }
+  ],
+  "Cebu": [
+   {
+    "week": "2026-11-30",
+    "receipts": 216,
+    "expected_exceptions": 57.3,
+    "review_items": 14,
+    "manual_hours": 21.6,
+    "ai_assisted_hours": 4.5
+   },
+   {
+    "week": "2026-12-07",
+    "receipts": 230,
+    "expected_exceptions": 60.8,
+    "review_items": 14,
+    "manual_hours": 23.0,
+    "ai_assisted_hours": 4.8
+   },
+   {
+    "week": "2026-12-14",
+    "receipts": 254,
+    "expected_exceptions": 67.2,
+    "review_items": 16,
+    "manual_hours": 25.4,
+    "ai_assisted_hours": 5.3
+   },
+   {
+    "week": "2026-12-21",
+    "receipts": 232,
+    "expected_exceptions": 66.6,
+    "review_items": 14,
+    "manual_hours": 23.2,
+    "ai_assisted_hours": 4.8
+   },
+   {
+    "week": "2026-12-28",
+    "receipts": 240,
+    "expected_exceptions": 63.3,
+    "review_items": 15,
+    "manual_hours": 24.0,
+    "ai_assisted_hours": 5.0
+   },
+   {
+    "week": "2027-01-04",
+    "receipts": 170,
+    "expected_exceptions": 48.7,
+    "review_items": 11,
+    "manual_hours": 17.0,
+    "ai_assisted_hours": 3.5
+   },
+   {
+    "week": "2027-01-11",
+    "receipts": 174,
+    "expected_exceptions": 50.0,
+    "review_items": 11,
+    "manual_hours": 17.4,
+    "ai_assisted_hours": 3.6
+   },
+   {
+    "week": "2027-01-18",
+    "receipts": 182,
+    "expected_exceptions": 52.3,
+    "review_items": 11,
+    "manual_hours": 18.2,
+    "ai_assisted_hours": 3.8
+   },
+   {
+    "week": "2027-01-25",
+    "receipts": 186,
+    "expected_exceptions": 53.6,
+    "review_items": 12,
+    "manual_hours": 18.6,
+    "ai_assisted_hours": 3.9
+   },
+   {
+    "week": "2027-02-01",
+    "receipts": 158,
+    "expected_exceptions": 45.5,
+    "review_items": 10,
+    "manual_hours": 15.8,
+    "ai_assisted_hours": 3.3
+   },
+   {
+    "week": "2027-02-08",
+    "receipts": 202,
+    "expected_exceptions": 53.4,
+    "review_items": 13,
+    "manual_hours": 20.2,
+    "ai_assisted_hours": 4.2
+   },
+   {
+    "week": "2027-02-15",
+    "receipts": 188,
+    "expected_exceptions": 49.5,
+    "review_items": 12,
+    "manual_hours": 18.8,
+    "ai_assisted_hours": 3.9
+   }
+  ],
+  "Davao": [
+   {
+    "week": "2026-11-30",
+    "receipts": 142,
+    "expected_exceptions": 19.2,
+    "review_items": 9,
+    "manual_hours": 14.2,
+    "ai_assisted_hours": 3.0
+   },
+   {
+    "week": "2026-12-07",
+    "receipts": 154,
+    "expected_exceptions": 20.8,
+    "review_items": 10,
+    "manual_hours": 15.4,
+    "ai_assisted_hours": 3.2
+   },
+   {
+    "week": "2026-12-14",
+    "receipts": 166,
+    "expected_exceptions": 22.4,
+    "review_items": 10,
+    "manual_hours": 16.6,
+    "ai_assisted_hours": 3.5
+   },
+   {
+    "week": "2026-12-21",
+    "receipts": 152,
+    "expected_exceptions": 20.5,
+    "review_items": 10,
+    "manual_hours": 15.2,
+    "ai_assisted_hours": 3.2
+   },
+   {
+    "week": "2026-12-28",
+    "receipts": 162,
+    "expected_exceptions": 21.9,
+    "review_items": 10,
+    "manual_hours": 16.2,
+    "ai_assisted_hours": 3.4
+   },
+   {
+    "week": "2027-01-04",
+    "receipts": 114,
+    "expected_exceptions": 15.4,
+    "review_items": 7,
+    "manual_hours": 11.4,
+    "ai_assisted_hours": 2.4
+   },
+   {
+    "week": "2027-01-11",
+    "receipts": 120,
+    "expected_exceptions": 16.2,
+    "review_items": 8,
+    "manual_hours": 12.0,
+    "ai_assisted_hours": 2.5
+   },
+   {
+    "week": "2027-01-18",
+    "receipts": 114,
+    "expected_exceptions": 15.4,
+    "review_items": 7,
+    "manual_hours": 11.4,
+    "ai_assisted_hours": 2.4
+   },
+   {
+    "week": "2027-01-25",
+    "receipts": 130,
+    "expected_exceptions": 17.6,
+    "review_items": 8,
+    "manual_hours": 13.0,
+    "ai_assisted_hours": 2.7
+   },
+   {
+    "week": "2027-02-01",
+    "receipts": 118,
+    "expected_exceptions": 15.9,
+    "review_items": 7,
+    "manual_hours": 11.8,
+    "ai_assisted_hours": 2.5
+   },
+   {
+    "week": "2027-02-08",
+    "receipts": 146,
+    "expected_exceptions": 19.7,
+    "review_items": 9,
+    "manual_hours": 14.6,
+    "ai_assisted_hours": 3.0
+   },
+   {
+    "week": "2027-02-15",
+    "receipts": 130,
+    "expected_exceptions": 17.6,
+    "review_items": 8,
+    "manual_hours": 13.0,
+    "ai_assisted_hours": 2.7
+   }
+  ]
+ },
+ "open_items": {
+  "Davao": {
+   "exceptions": 2,
+   "review": 0,
+   "escalations": 0
+  },
+  "Cebu": {
+   "exceptions": 4,
+   "review": 1,
+   "escalations": 0
+  },
+  "Calamba DC": {
+   "exceptions": 3,
+   "review": 2,
+   "escalations": 1
+  },
+  "Manila North": {
+   "exceptions": 6,
+   "review": 2,
+   "escalations": 0
+  }
+ }
+}

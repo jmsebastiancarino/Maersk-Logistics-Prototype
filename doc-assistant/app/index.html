@@ -102,7 +102,7 @@ input[type=text]{flex:1 1 280px;font:16px inherit;font-family:inherit;color:var(
     <p class="sub">Answers come only from the SOP, client agreements and haulier terms, with the section cited. Name a DR number to bring in that receipt.</p>
     <div class="ask">
       <div class="panel">
-        <form id="askForm"><input type="text" id="q" autocomplete="off" placeholder="e.g. Can the client still claim for DR-240324, and by when?"><button class="btn">Ask</button></form>
+        <form id="askForm"><input type="text" id="q" autocomplete="off" placeholder="e.g. Can the client still claim for DR-240247, and by when?"><button class="btn">Ask</button></form>
         <div class="chips" id="presets" style="margin-top:10px"></div>
         <div id="answer"></div>
       </div>
@@ -195,7 +195,7 @@ function search(q,k=4){
 }
 
 // ---------- ask ----------
-const PRESETS=['Can the client still claim for DR-240324, and by when?','What should we do about DR-240100?','Can the driver leave goods with the security guard?','What happens if a haulier returns a DR late?','Is a late delivery during typhoon signal no. 2 excused?','Who must sign MediLuz delivery receipts?'];
+const PRESETS=['Can the client still claim for DR-240247, and by when?','What should we do about DR-240100?','Can the driver leave goods with the security guard?','What happens if a haulier returns a DR late?','Is a late delivery during typhoon signal no. 2 excused?','Who must sign MediLuz delivery receipts?'];
 $('presets').innerHTML=PRESETS.map(p=>`<button class="chip" type="button">${esc(p)}</button>`).join('');
 $('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
 $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)ask(q)});

@@ -18,7 +18,7 @@ random.seed(7)
 HERE = Path(__file__).parent
 SCANS = HERE / "scans"
 SCANS.mkdir(exist_ok=True)
-N_DOCS = 48
+N_DOCS = 80
 
 SUP = "/System/Library/Fonts/Supplemental/"
 F = lambda name, size, idx=0: ImageFont.truetype(name, size, index=idx)
