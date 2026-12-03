@@ -1,0 +1,30 @@
+{
+  "_note": "Shared reference data for all prototypes. Synthetic and illustrative only - not Maersk data.",
+  "sites": {
+    "Calamba DC":   {"volume_scale": 1.00, "weekly_handling_capacity": 9500, "typhoon_exposure": 0.6},
+    "Manila North": {"volume_scale": 0.70, "weekly_handling_capacity": 6600, "typhoon_exposure": 0.8},
+    "Cebu":         {"volume_scale": 0.45, "weekly_handling_capacity": 4200, "typhoon_exposure": 1.0},
+    "Davao":        {"volume_scale": 0.30, "weekly_handling_capacity": 2900, "typhoon_exposure": 0.2}
+  },
+  "hauliers": {
+    "Northline Trucking": {"exception_risk": 0.18, "unsigned_risk": 0.04, "sites": ["Calamba DC", "Manila North"]},
+    "Islas Freight":      {"exception_risk": 0.22, "unsigned_risk": 0.05, "sites": ["Calamba DC", "Manila North", "Cebu", "Davao"]},
+    "Bayside Haulage":    {"exception_risk": 0.40, "unsigned_risk": 0.12, "sites": ["Calamba DC", "Manila North", "Cebu"]}
+  },
+  "clients": {
+    "Luntian Foods":        {"window_end": "16:00", "skus": ["Coco Jam 250g x24", "Banana Chips 100g x48", "Calamansi Juice 1L x12"]},
+    "Brightwell Home Care": {"window_end": "17:00", "skus": ["Dish Liquid 500ml x24", "Laundry Powder 1kg x12", "Fabcon 900ml x12"]},
+    "MediLuz Pharma":       {"window_end": "17:00", "skus": ["Paracetamol 500mg x100 (box)", "ORS Sachets x50", "Vitamin C 500mg x60"]}
+  },
+  "consignees": {
+    "Calamba DC":   ["Tindahan Plus - Calamba", "Mabuhay Mart - Sta. Rosa"],
+    "Manila North": ["Kalye Grocers - Quezon City", "Bayanihan Supermart - Pasig"],
+    "Cebu":         ["PureCare Pharmacy - Cebu City", "Sugbo Fresh Market - Mandaue"],
+    "Davao":        ["Isla Retail Hub - Davao", "Durian Grocers - Tagum"]
+  },
+  "planning": {
+    "pallets_per_worker_week": 240,
+    "truck_slots_per_dock_week": 60,
+    "pallets_per_truck": 22
+  }
+}

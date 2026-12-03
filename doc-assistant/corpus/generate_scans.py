@@ -18,6 +18,7 @@ random.seed(7)
 HERE = Path(__file__).parent
 SCANS = HERE / "scans"
 SCANS.mkdir(exist_ok=True)
+N_DOCS = 48
 
 SUP = "/System/Library/Fonts/Supplemental/"
 F = lambda name, size, idx=0: ImageFont.truetype(name, size, index=idx)
@@ -27,17 +28,12 @@ SMALL = F("/System/Library/Fonts/Helvetica.ttc", 17)
 HANDS = [F(SUP + "Bradley Hand Bold.ttf", 30), F("/System/Library/Fonts/Noteworthy.ttc", 28),
          F("/System/Library/Fonts/MarkerFelt.ttc", 28)]
 
-CLIENTS = {
-    "Luntian Foods": ["Coco Jam 250g x24", "Banana Chips 100g x48", "Calamansi Juice 1L x12"],
-    "Brightwell Home Care": ["Dish Liquid 500ml x24", "Laundry Powder 1kg x12", "Fabcon 900ml x12"],
-    "MediLuz Pharma": ["Paracetamol 500mg x100 (box)", "ORS Sachets x50", "Vitamin C 500mg x60"],
-}
-CONSIGNEES = ["Mabuhay Mart - Sta. Rosa", "Kalye Grocers - Quezon City", "Bayanihan Supermart - Pasig",
-              "PureCare Pharmacy - Cebu City", "Tindahan Plus - Calamba", "Isla Retail Hub - Davao"]
-HAULIERS = ["Northline Trucking", "Islas Freight", "Bayside Haulage"]
-# Bayside is deliberately worse, so the summary view has something to find
-HAULIER_RISK = {"Northline Trucking": 0.20, "Islas Freight": 0.25, "Bayside Haulage": 0.55}
-SITES = ["Calamba DC", "Manila North", "Cebu"]
+REF = json.loads((HERE.parent.parent / "shared" / "reference.json").read_text())
+CLIENTS = {k: v["skus"] for k, v in REF["clients"].items()}
+WINDOW_END = {k: v["window_end"] for k, v in REF["clients"].items()}
+HAULIERS = REF["hauliers"]
+SITES = list(REF["sites"])
+SITE_WEIGHTS = [v["volume_scale"] for v in REF["sites"].values()]
 
 EXCEPTIONS = {
     "shortage": ["kulang {n} cs", "short {n} cases", "{n} cs short - kulang"],
@@ -73,21 +69,21 @@ def stamp(img, x, y, date_txt):
 
 def make_doc(i: int):
     client = random.choice(list(CLIENTS))
-    haulier = random.choice(HAULIERS)
-    site = random.choice(SITES)
-    consignee = random.choice(CONSIGNEES)
+    site = random.choices(SITES, weights=SITE_WEIGHTS)[0]
+    haulier = random.choice([h for h, v in HAULIERS.items() if site in v["sites"]])
+    consignee = random.choice(REF["consignees"][site])
     dr_no = f"DR-{240100 + i * 7}"
     so_no = f"SO-{880000 + i * 13}"
     day = datetime(2026, 11, 2) + timedelta(days=random.randint(0, 25))
     items = [{"sku": s, "qty_expected": random.choice([10, 20, 24, 30, 40, 50])}
              for s in random.sample(CLIENTS[client], k=random.randint(2, 3))]
-    window_end = day.replace(hour=17)
+    window_end = day.replace(hour=int(WINDOW_END[client][:2]))
 
     # Decide what went wrong on this delivery
     exc = []
-    if random.random() < HAULIER_RISK[haulier]:
+    if random.random() < HAULIERS[haulier]["exception_risk"]:
         exc = random.sample(["shortage", "damage", "late"], k=random.choice([1, 1, 2]))
-    signed = not (random.random() < (0.15 if haulier == "Bayside Haulage" else 0.05))
+    signed = not (random.random() < HAULIERS[haulier]["unsigned_risk"])
     if not signed:
         exc.append("unsigned")
 
@@ -170,6 +166,8 @@ def make_doc(i: int):
         px[x, yy] = (g, g, g)
     img.save(SCANS / f"{dr_no}.jpg", quality=72)
 
+    if received_at.strftime("%H:%M") > WINDOW_END[client] and "late" not in exc:
+        exc.append("late")  # e.g. Luntian 16:00 window: an afternoon drop is late even without a remark
     truth = {
         "dr_number": dr_no, "sales_order": so_no, "client": client, "consignee": consignee,
         "origin_site": site, "haulier": haulier, "delivery_date": day.strftime("%Y-%m-%d"),
@@ -187,7 +185,7 @@ def make_doc(i: int):
 
 def main():
     truths, expected = [], []
-    for i in range(40):
+    for i in range(N_DOCS):
         t, e = make_doc(i)
         truths.append(t); expected += e
     (HERE / "ground_truth.json").write_text(json.dumps(truths, indent=1))
@@ -195,7 +193,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(expected[0]))
         w.writeheader(); w.writerows(expected)
     n_exc = sum(1 for t in truths if t["true_exceptions"])
-    print(f"Wrote 40 scans ({n_exc} with exceptions), {len(expected)} expected order lines")
+    print(f"Wrote {N_DOCS} scans ({n_exc} with exceptions), {len(expected)} expected order lines")
 
 
 if __name__ == "__main__":

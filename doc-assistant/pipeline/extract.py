@@ -24,7 +24,7 @@ MODEL = "claude-opus-5-5"
 REVIEW_THRESHOLD = 0.80  # fields below this confidence go to human review
 
 # Client-specific delivery window end (from the client agreements in kb/)
-WINDOW_END = {"Luntian Foods": "16:00"}
+WINDOW_END = {k: v["window_end"] for k, v in json.loads((ROOT.parent / "shared" / "reference.json").read_text())["clients"].items()}
 DEFAULT_WINDOW_END = "17:00"
 
 FIELD_SCHEMA = {
