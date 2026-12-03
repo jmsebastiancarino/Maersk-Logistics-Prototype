@@ -2,3 +2,9 @@ pandas
 numpy
 lightgbm
 scikit-learn
+pillow
+anthropic
+fastapi
+uvicorn
+python-dotenv
+python-multipart
