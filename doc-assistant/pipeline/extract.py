@@ -24,7 +24,7 @@ MODEL = "claude-opus-5-5"
 REVIEW_THRESHOLD = 0.80  # fields below this confidence go to human review
 
 # Client-specific delivery window end (from the client agreements in kb/)
-WINDOW_END = {"Luntian Foods": "16:00"}
+WINDOW_END = {k: v["window_end"] for k, v in json.loads((ROOT.parent / "shared" / "reference.json").read_text())["clients"].items()}
 DEFAULT_WINDOW_END = "17:00"
 
 FIELD_SCHEMA = {
@@ -96,13 +96,13 @@ def extract_demo(truth: dict, rng: random.Random) -> dict:
             "time_received": round(rng.uniform(0.84, 0.97), 2), "signature": round(rng.uniform(0.9, 0.99), 2),
             "remarks": round(rng.uniform(0.82, 0.95), 2) if out["remarks"] else 0.99}
     roll = rng.random()
-    if roll < 0.10:  # a handwritten 3 read as 8, flagged with low confidence
+    if roll < 0.05:  # a handwritten 3 read as 8, flagged with low confidence
         it = rng.choice(out["items"])
         it["qty_received"] = it["qty_received"] + 5 if it["qty_received"] % 10 == 3 else it["qty_received"]
         conf["quantities"] = round(rng.uniform(0.55, 0.75), 2)
-    elif roll < 0.18:  # messy remarks
+    elif roll < 0.09:  # messy remarks
         conf["remarks"] = round(rng.uniform(0.6, 0.78), 2)
-    elif roll < 0.22:  # faint signature
+    elif roll < 0.11:  # faint signature
         conf["signature"] = round(rng.uniform(0.6, 0.75), 2)
     out["confidence"] = conf
     return out

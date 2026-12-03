@@ -1,102 +1,200 @@
 sales_order,dr_number,client,consignee,haulier,origin_site,delivery_date,window_end,sku,qty
-SO-880000,DR-240100,Brightwell Home Care,Isla Retail Hub - Davao,Northline Trucking,Manila North,2026-11-03,17:00,Fabcon 900ml x12,24
-SO-880000,DR-240100,Brightwell Home Care,Isla Retail Hub - Davao,Northline Trucking,Manila North,2026-11-03,17:00,Dish Liquid 500ml x24,40
-SO-880013,DR-240107,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-22,17:00,Paracetamol 500mg x100 (box),10
-SO-880013,DR-240107,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-22,17:00,Vitamin C 500mg x60,10
-SO-880013,DR-240107,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-22,17:00,ORS Sachets x50,50
-SO-880026,DR-240114,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-23,17:00,Fabcon 900ml x12,10
-SO-880026,DR-240114,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-23,17:00,Dish Liquid 500ml x24,24
-SO-880039,DR-240121,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-10,17:00,Dish Liquid 500ml x24,20
-SO-880039,DR-240121,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-10,17:00,Fabcon 900ml x12,40
-SO-880039,DR-240121,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-10,17:00,Laundry Powder 1kg x12,40
-SO-880052,DR-240128,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Calamba DC,2026-11-05,17:00,Calamansi Juice 1L x12,50
-SO-880052,DR-240128,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Calamba DC,2026-11-05,17:00,Coco Jam 250g x24,40
-SO-880052,DR-240128,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Calamba DC,2026-11-05,17:00,Banana Chips 100g x48,30
-SO-880065,DR-240135,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-18,17:00,Calamansi Juice 1L x12,40
-SO-880065,DR-240135,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-18,17:00,Banana Chips 100g x48,10
-SO-880065,DR-240135,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-18,17:00,Coco Jam 250g x24,50
-SO-880078,DR-240142,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-06,17:00,Banana Chips 100g x48,24
-SO-880078,DR-240142,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-06,17:00,Calamansi Juice 1L x12,40
-SO-880091,DR-240149,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Cebu,2026-11-19,17:00,Fabcon 900ml x12,20
-SO-880091,DR-240149,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Cebu,2026-11-19,17:00,Laundry Powder 1kg x12,10
-SO-880104,DR-240156,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-19,17:00,Calamansi Juice 1L x12,50
-SO-880104,DR-240156,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-19,17:00,Banana Chips 100g x48,10
-SO-880104,DR-240156,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-19,17:00,Coco Jam 250g x24,24
-SO-880117,DR-240163,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-19,17:00,Calamansi Juice 1L x12,20
-SO-880117,DR-240163,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-19,17:00,Coco Jam 250g x24,10
-SO-880117,DR-240163,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Manila North,2026-11-19,17:00,Banana Chips 100g x48,50
-SO-880130,DR-240170,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-24,17:00,Banana Chips 100g x48,40
-SO-880130,DR-240170,Luntian Foods,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-24,17:00,Coco Jam 250g x24,24
-SO-880143,DR-240177,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Dish Liquid 500ml x24,40
-SO-880143,DR-240177,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Fabcon 900ml x12,20
-SO-880143,DR-240177,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Laundry Powder 1kg x12,30
-SO-880156,DR-240184,Luntian Foods,Isla Retail Hub - Davao,Bayside Haulage,Manila North,2026-11-21,17:00,Coco Jam 250g x24,20
-SO-880156,DR-240184,Luntian Foods,Isla Retail Hub - Davao,Bayside Haulage,Manila North,2026-11-21,17:00,Banana Chips 100g x48,20
-SO-880169,DR-240191,MediLuz Pharma,Isla Retail Hub - Davao,Islas Freight,Calamba DC,2026-11-27,17:00,Paracetamol 500mg x100 (box),20
-SO-880169,DR-240191,MediLuz Pharma,Isla Retail Hub - Davao,Islas Freight,Calamba DC,2026-11-27,17:00,ORS Sachets x50,20
-SO-880169,DR-240191,MediLuz Pharma,Isla Retail Hub - Davao,Islas Freight,Calamba DC,2026-11-27,17:00,Vitamin C 500mg x60,50
-SO-880182,DR-240198,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Laundry Powder 1kg x12,10
-SO-880182,DR-240198,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Fabcon 900ml x12,30
-SO-880182,DR-240198,Brightwell Home Care,PureCare Pharmacy - Cebu City,Northline Trucking,Cebu,2026-11-19,17:00,Dish Liquid 500ml x24,40
-SO-880195,DR-240205,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-21,17:00,Laundry Powder 1kg x12,24
-SO-880195,DR-240205,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-21,17:00,Dish Liquid 500ml x24,30
-SO-880195,DR-240205,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-21,17:00,Fabcon 900ml x12,30
-SO-880208,DR-240212,Luntian Foods,Isla Retail Hub - Davao,Islas Freight,Manila North,2026-11-14,17:00,Banana Chips 100g x48,40
-SO-880208,DR-240212,Luntian Foods,Isla Retail Hub - Davao,Islas Freight,Manila North,2026-11-14,17:00,Calamansi Juice 1L x12,50
-SO-880221,DR-240219,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-19,17:00,Fabcon 900ml x12,30
-SO-880221,DR-240219,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-19,17:00,Dish Liquid 500ml x24,50
-SO-880221,DR-240219,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-19,17:00,Laundry Powder 1kg x12,10
-SO-880234,DR-240226,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Calamansi Juice 1L x12,10
-SO-880234,DR-240226,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Banana Chips 100g x48,50
-SO-880234,DR-240226,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Coco Jam 250g x24,50
-SO-880247,DR-240233,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-07,17:00,Banana Chips 100g x48,40
-SO-880247,DR-240233,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-07,17:00,Calamansi Juice 1L x12,10
-SO-880260,DR-240240,MediLuz Pharma,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-04,17:00,ORS Sachets x50,50
-SO-880260,DR-240240,MediLuz Pharma,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-04,17:00,Paracetamol 500mg x100 (box),10
-SO-880273,DR-240247,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-27,17:00,Calamansi Juice 1L x12,20
-SO-880273,DR-240247,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-27,17:00,Coco Jam 250g x24,24
-SO-880273,DR-240247,Luntian Foods,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-27,17:00,Banana Chips 100g x48,24
-SO-880286,DR-240254,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Calamba DC,2026-11-26,17:00,Paracetamol 500mg x100 (box),24
-SO-880286,DR-240254,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Calamba DC,2026-11-26,17:00,ORS Sachets x50,20
-SO-880299,DR-240261,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Cebu,2026-11-18,17:00,ORS Sachets x50,40
-SO-880299,DR-240261,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Cebu,2026-11-18,17:00,Paracetamol 500mg x100 (box),10
-SO-880312,DR-240268,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Fabcon 900ml x12,24
-SO-880312,DR-240268,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Dish Liquid 500ml x24,10
-SO-880312,DR-240268,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-26,17:00,Laundry Powder 1kg x12,20
-SO-880325,DR-240275,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-26,17:00,Paracetamol 500mg x100 (box),50
-SO-880325,DR-240275,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-26,17:00,Vitamin C 500mg x60,24
-SO-880325,DR-240275,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-26,17:00,ORS Sachets x50,20
-SO-880338,DR-240282,Luntian Foods,Kalye Grocers - Quezon City,Islas Freight,Calamba DC,2026-11-16,17:00,Calamansi Juice 1L x12,24
-SO-880338,DR-240282,Luntian Foods,Kalye Grocers - Quezon City,Islas Freight,Calamba DC,2026-11-16,17:00,Coco Jam 250g x24,40
-SO-880351,DR-240289,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-15,17:00,Coco Jam 250g x24,50
-SO-880351,DR-240289,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Calamba DC,2026-11-15,17:00,Calamansi Juice 1L x12,20
-SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-13,17:00,Calamansi Juice 1L x12,10
-SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-13,17:00,Coco Jam 250g x24,50
-SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Islas Freight,Calamba DC,2026-11-13,17:00,Banana Chips 100g x48,40
-SO-880377,DR-240303,MediLuz Pharma,Isla Retail Hub - Davao,Northline Trucking,Calamba DC,2026-11-04,17:00,Vitamin C 500mg x60,20
-SO-880377,DR-240303,MediLuz Pharma,Isla Retail Hub - Davao,Northline Trucking,Calamba DC,2026-11-04,17:00,ORS Sachets x50,30
-SO-880390,DR-240310,MediLuz Pharma,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-13,17:00,ORS Sachets x50,30
-SO-880390,DR-240310,MediLuz Pharma,Tindahan Plus - Calamba,Northline Trucking,Cebu,2026-11-13,17:00,Paracetamol 500mg x100 (box),40
-SO-880403,DR-240317,Luntian Foods,Mabuhay Mart - Sta. Rosa,Northline Trucking,Cebu,2026-11-21,17:00,Calamansi Juice 1L x12,24
-SO-880403,DR-240317,Luntian Foods,Mabuhay Mart - Sta. Rosa,Northline Trucking,Cebu,2026-11-21,17:00,Coco Jam 250g x24,24
-SO-880403,DR-240317,Luntian Foods,Mabuhay Mart - Sta. Rosa,Northline Trucking,Cebu,2026-11-21,17:00,Banana Chips 100g x48,50
-SO-880416,DR-240324,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Cebu,2026-11-15,17:00,Banana Chips 100g x48,40
-SO-880416,DR-240324,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Cebu,2026-11-15,17:00,Coco Jam 250g x24,40
-SO-880416,DR-240324,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Cebu,2026-11-15,17:00,Calamansi Juice 1L x12,30
-SO-880429,DR-240331,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-08,17:00,Coco Jam 250g x24,20
-SO-880429,DR-240331,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-08,17:00,Calamansi Juice 1L x12,40
-SO-880429,DR-240331,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Manila North,2026-11-08,17:00,Banana Chips 100g x48,50
-SO-880442,DR-240338,MediLuz Pharma,PureCare Pharmacy - Cebu City,Islas Freight,Manila North,2026-11-09,17:00,Paracetamol 500mg x100 (box),40
-SO-880442,DR-240338,MediLuz Pharma,PureCare Pharmacy - Cebu City,Islas Freight,Manila North,2026-11-09,17:00,Vitamin C 500mg x60,30
-SO-880455,DR-240345,Luntian Foods,Isla Retail Hub - Davao,Islas Freight,Cebu,2026-11-11,17:00,Coco Jam 250g x24,50
-SO-880455,DR-240345,Luntian Foods,Isla Retail Hub - Davao,Islas Freight,Cebu,2026-11-11,17:00,Banana Chips 100g x48,50
-SO-880468,DR-240352,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Cebu,2026-11-16,17:00,Vitamin C 500mg x60,24
-SO-880468,DR-240352,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Cebu,2026-11-16,17:00,Paracetamol 500mg x100 (box),10
-SO-880481,DR-240359,Luntian Foods,Bayanihan Supermart - Pasig,Islas Freight,Calamba DC,2026-11-11,17:00,Banana Chips 100g x48,10
-SO-880481,DR-240359,Luntian Foods,Bayanihan Supermart - Pasig,Islas Freight,Calamba DC,2026-11-11,17:00,Calamansi Juice 1L x12,10
-SO-880494,DR-240366,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Cebu,2026-11-02,17:00,Laundry Powder 1kg x12,40
-SO-880494,DR-240366,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Cebu,2026-11-02,17:00,Fabcon 900ml x12,20
-SO-880494,DR-240366,Brightwell Home Care,Kalye Grocers - Quezon City,Northline Trucking,Cebu,2026-11-02,17:00,Dish Liquid 500ml x24,30
-SO-880507,DR-240373,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Calamba DC,2026-11-02,17:00,Vitamin C 500mg x60,20
-SO-880507,DR-240373,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Calamba DC,2026-11-02,17:00,Paracetamol 500mg x100 (box),10
-SO-880507,DR-240373,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Calamba DC,2026-11-02,17:00,ORS Sachets x50,10
+SO-880000,DR-240100,Brightwell Home Care,Isla Retail Hub - Davao,Islas Freight,Davao,2026-11-04,17:00,Laundry Powder 1kg x12,40
+SO-880000,DR-240100,Brightwell Home Care,Isla Retail Hub - Davao,Islas Freight,Davao,2026-11-04,17:00,Dish Liquid 500ml x24,20
+SO-880013,DR-240107,Brightwell Home Care,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-07,17:00,Laundry Powder 1kg x12,30
+SO-880013,DR-240107,Brightwell Home Care,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-07,17:00,Dish Liquid 500ml x24,10
+SO-880026,DR-240114,Brightwell Home Care,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-02,17:00,Fabcon 900ml x12,30
+SO-880026,DR-240114,Brightwell Home Care,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-02,17:00,Laundry Powder 1kg x12,40
+SO-880039,DR-240121,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-11,17:00,Paracetamol 500mg x100 (box),30
+SO-880039,DR-240121,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-11,17:00,ORS Sachets x50,40
+SO-880039,DR-240121,MediLuz Pharma,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-11,17:00,Vitamin C 500mg x60,40
+SO-880052,DR-240128,Luntian Foods,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-03,16:00,Calamansi Juice 1L x12,30
+SO-880052,DR-240128,Luntian Foods,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-03,16:00,Coco Jam 250g x24,40
+SO-880065,DR-240135,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-23,17:00,Vitamin C 500mg x60,20
+SO-880065,DR-240135,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-23,17:00,Paracetamol 500mg x100 (box),20
+SO-880078,DR-240142,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-03,17:00,ORS Sachets x50,40
+SO-880078,DR-240142,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-03,17:00,Vitamin C 500mg x60,50
+SO-880091,DR-240149,Luntian Foods,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-24,16:00,Coco Jam 250g x24,10
+SO-880091,DR-240149,Luntian Foods,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-24,16:00,Banana Chips 100g x48,50
+SO-880104,DR-240156,MediLuz Pharma,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-15,17:00,ORS Sachets x50,24
+SO-880104,DR-240156,MediLuz Pharma,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-15,17:00,Vitamin C 500mg x60,40
+SO-880104,DR-240156,MediLuz Pharma,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-15,17:00,Paracetamol 500mg x100 (box),30
+SO-880117,DR-240163,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-22,17:00,Fabcon 900ml x12,50
+SO-880117,DR-240163,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-22,17:00,Dish Liquid 500ml x24,10
+SO-880117,DR-240163,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-22,17:00,Laundry Powder 1kg x12,30
+SO-880130,DR-240170,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-10,17:00,Dish Liquid 500ml x24,10
+SO-880130,DR-240170,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-10,17:00,Laundry Powder 1kg x12,10
+SO-880130,DR-240170,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-10,17:00,Fabcon 900ml x12,10
+SO-880143,DR-240177,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-13,17:00,Vitamin C 500mg x60,40
+SO-880143,DR-240177,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-13,17:00,Paracetamol 500mg x100 (box),40
+SO-880156,DR-240184,Brightwell Home Care,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-25,17:00,Dish Liquid 500ml x24,50
+SO-880156,DR-240184,Brightwell Home Care,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-25,17:00,Fabcon 900ml x12,10
+SO-880156,DR-240184,Brightwell Home Care,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-25,17:00,Laundry Powder 1kg x12,30
+SO-880169,DR-240191,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-23,17:00,ORS Sachets x50,24
+SO-880169,DR-240191,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-23,17:00,Paracetamol 500mg x100 (box),10
+SO-880169,DR-240191,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-23,17:00,Vitamin C 500mg x60,30
+SO-880182,DR-240198,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-19,17:00,Paracetamol 500mg x100 (box),30
+SO-880182,DR-240198,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-19,17:00,ORS Sachets x50,30
+SO-880195,DR-240205,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-17,17:00,Dish Liquid 500ml x24,40
+SO-880195,DR-240205,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-17,17:00,Laundry Powder 1kg x12,50
+SO-880208,DR-240212,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-22,16:00,Banana Chips 100g x48,20
+SO-880208,DR-240212,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-22,16:00,Calamansi Juice 1L x12,10
+SO-880221,DR-240219,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-04,16:00,Banana Chips 100g x48,10
+SO-880221,DR-240219,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-04,16:00,Coco Jam 250g x24,30
+SO-880221,DR-240219,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-04,16:00,Calamansi Juice 1L x12,30
+SO-880234,DR-240226,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-02,16:00,Coco Jam 250g x24,30
+SO-880234,DR-240226,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-02,16:00,Banana Chips 100g x48,20
+SO-880234,DR-240226,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-02,16:00,Calamansi Juice 1L x12,20
+SO-880247,DR-240233,Luntian Foods,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-17,16:00,Banana Chips 100g x48,30
+SO-880247,DR-240233,Luntian Foods,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-17,16:00,Calamansi Juice 1L x12,40
+SO-880260,DR-240240,MediLuz Pharma,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-04,17:00,Paracetamol 500mg x100 (box),24
+SO-880260,DR-240240,MediLuz Pharma,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-04,17:00,ORS Sachets x50,24
+SO-880260,DR-240240,MediLuz Pharma,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-04,17:00,Vitamin C 500mg x60,50
+SO-880273,DR-240247,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-07,16:00,Coco Jam 250g x24,50
+SO-880273,DR-240247,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-07,16:00,Banana Chips 100g x48,40
+SO-880273,DR-240247,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-07,16:00,Calamansi Juice 1L x12,10
+SO-880286,DR-240254,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-27,17:00,Dish Liquid 500ml x24,50
+SO-880286,DR-240254,Brightwell Home Care,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-27,17:00,Fabcon 900ml x12,24
+SO-880299,DR-240261,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-02,17:00,Laundry Powder 1kg x12,40
+SO-880299,DR-240261,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-02,17:00,Fabcon 900ml x12,30
+SO-880312,DR-240268,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-19,17:00,Fabcon 900ml x12,10
+SO-880312,DR-240268,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-19,17:00,Dish Liquid 500ml x24,40
+SO-880325,DR-240275,Luntian Foods,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-09,16:00,Banana Chips 100g x48,20
+SO-880325,DR-240275,Luntian Foods,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-09,16:00,Calamansi Juice 1L x12,24
+SO-880325,DR-240275,Luntian Foods,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-09,16:00,Coco Jam 250g x24,20
+SO-880338,DR-240282,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-11,17:00,Paracetamol 500mg x100 (box),20
+SO-880338,DR-240282,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-11,17:00,Vitamin C 500mg x60,30
+SO-880351,DR-240289,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-05,17:00,Vitamin C 500mg x60,30
+SO-880351,DR-240289,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-05,17:00,Paracetamol 500mg x100 (box),50
+SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-09,16:00,Banana Chips 100g x48,24
+SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-09,16:00,Calamansi Juice 1L x12,30
+SO-880364,DR-240296,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-09,16:00,Coco Jam 250g x24,50
+SO-880377,DR-240303,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-16,17:00,Fabcon 900ml x12,30
+SO-880377,DR-240303,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-16,17:00,Laundry Powder 1kg x12,10
+SO-880377,DR-240303,Brightwell Home Care,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-16,17:00,Dish Liquid 500ml x24,40
+SO-880390,DR-240310,Brightwell Home Care,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-02,17:00,Fabcon 900ml x12,30
+SO-880390,DR-240310,Brightwell Home Care,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-02,17:00,Laundry Powder 1kg x12,10
+SO-880403,DR-240317,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-07,17:00,ORS Sachets x50,30
+SO-880403,DR-240317,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-07,17:00,Vitamin C 500mg x60,20
+SO-880403,DR-240317,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-07,17:00,Paracetamol 500mg x100 (box),10
+SO-880416,DR-240324,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-21,16:00,Calamansi Juice 1L x12,30
+SO-880416,DR-240324,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-21,16:00,Coco Jam 250g x24,20
+SO-880429,DR-240331,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-05,17:00,ORS Sachets x50,40
+SO-880429,DR-240331,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-05,17:00,Vitamin C 500mg x60,50
+SO-880429,DR-240331,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-05,17:00,Paracetamol 500mg x100 (box),30
+SO-880442,DR-240338,Brightwell Home Care,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-26,17:00,Fabcon 900ml x12,40
+SO-880442,DR-240338,Brightwell Home Care,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-26,17:00,Dish Liquid 500ml x24,30
+SO-880455,DR-240345,MediLuz Pharma,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-18,17:00,Vitamin C 500mg x60,10
+SO-880455,DR-240345,MediLuz Pharma,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-18,17:00,Paracetamol 500mg x100 (box),20
+SO-880455,DR-240345,MediLuz Pharma,PureCare Pharmacy - Cebu City,Islas Freight,Cebu,2026-11-18,17:00,ORS Sachets x50,50
+SO-880468,DR-240352,Luntian Foods,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-15,16:00,Banana Chips 100g x48,10
+SO-880468,DR-240352,Luntian Foods,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-15,16:00,Coco Jam 250g x24,24
+SO-880481,DR-240359,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-12,17:00,Vitamin C 500mg x60,24
+SO-880481,DR-240359,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-12,17:00,ORS Sachets x50,10
+SO-880494,DR-240366,Luntian Foods,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-19,16:00,Banana Chips 100g x48,40
+SO-880494,DR-240366,Luntian Foods,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-19,16:00,Calamansi Juice 1L x12,50
+SO-880494,DR-240366,Luntian Foods,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-19,16:00,Coco Jam 250g x24,30
+SO-880507,DR-240373,Luntian Foods,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-03,16:00,Calamansi Juice 1L x12,20
+SO-880507,DR-240373,Luntian Foods,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-03,16:00,Banana Chips 100g x48,30
+SO-880520,DR-240380,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-15,17:00,Vitamin C 500mg x60,20
+SO-880520,DR-240380,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-15,17:00,ORS Sachets x50,24
+SO-880520,DR-240380,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-15,17:00,Paracetamol 500mg x100 (box),10
+SO-880533,DR-240387,MediLuz Pharma,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-13,17:00,Vitamin C 500mg x60,20
+SO-880533,DR-240387,MediLuz Pharma,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-13,17:00,Paracetamol 500mg x100 (box),24
+SO-880546,DR-240394,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,Paracetamol 500mg x100 (box),50
+SO-880546,DR-240394,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,Vitamin C 500mg x60,40
+SO-880546,DR-240394,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,ORS Sachets x50,20
+SO-880559,DR-240401,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-23,16:00,Banana Chips 100g x48,10
+SO-880559,DR-240401,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-23,16:00,Calamansi Juice 1L x12,20
+SO-880572,DR-240408,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-09,16:00,Banana Chips 100g x48,10
+SO-880572,DR-240408,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-09,16:00,Coco Jam 250g x24,24
+SO-880585,DR-240415,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-26,17:00,ORS Sachets x50,50
+SO-880585,DR-240415,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-26,17:00,Paracetamol 500mg x100 (box),10
+SO-880585,DR-240415,MediLuz Pharma,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-26,17:00,Vitamin C 500mg x60,20
+SO-880598,DR-240422,MediLuz Pharma,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-22,17:00,Vitamin C 500mg x60,40
+SO-880598,DR-240422,MediLuz Pharma,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-22,17:00,ORS Sachets x50,20
+SO-880611,DR-240429,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-18,16:00,Coco Jam 250g x24,30
+SO-880611,DR-240429,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-18,16:00,Calamansi Juice 1L x12,30
+SO-880611,DR-240429,Luntian Foods,Tindahan Plus - Calamba,Bayside Haulage,Calamba DC,2026-11-18,16:00,Banana Chips 100g x48,40
+SO-880624,DR-240436,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-12,16:00,Calamansi Juice 1L x12,50
+SO-880624,DR-240436,Luntian Foods,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-12,16:00,Banana Chips 100g x48,10
+SO-880637,DR-240443,MediLuz Pharma,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-20,17:00,Vitamin C 500mg x60,20
+SO-880637,DR-240443,MediLuz Pharma,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-20,17:00,ORS Sachets x50,20
+SO-880650,DR-240450,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-09,17:00,ORS Sachets x50,20
+SO-880650,DR-240450,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-09,17:00,Vitamin C 500mg x60,30
+SO-880650,DR-240450,MediLuz Pharma,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-09,17:00,Paracetamol 500mg x100 (box),20
+SO-880663,DR-240457,MediLuz Pharma,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-15,17:00,Vitamin C 500mg x60,24
+SO-880663,DR-240457,MediLuz Pharma,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-15,17:00,Paracetamol 500mg x100 (box),10
+SO-880663,DR-240457,MediLuz Pharma,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-15,17:00,ORS Sachets x50,24
+SO-880676,DR-240464,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-16,16:00,Coco Jam 250g x24,10
+SO-880676,DR-240464,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-16,16:00,Calamansi Juice 1L x12,24
+SO-880676,DR-240464,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-16,16:00,Banana Chips 100g x48,40
+SO-880689,DR-240471,Brightwell Home Care,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-09,17:00,Laundry Powder 1kg x12,30
+SO-880689,DR-240471,Brightwell Home Care,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-09,17:00,Dish Liquid 500ml x24,24
+SO-880689,DR-240471,Brightwell Home Care,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-09,17:00,Fabcon 900ml x12,30
+SO-880702,DR-240478,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-11,17:00,Paracetamol 500mg x100 (box),24
+SO-880702,DR-240478,MediLuz Pharma,Tindahan Plus - Calamba,Islas Freight,Calamba DC,2026-11-11,17:00,Vitamin C 500mg x60,20
+SO-880715,DR-240485,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-11,17:00,ORS Sachets x50,50
+SO-880715,DR-240485,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-11,17:00,Vitamin C 500mg x60,30
+SO-880728,DR-240492,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-24,17:00,Laundry Powder 1kg x12,50
+SO-880728,DR-240492,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-24,17:00,Dish Liquid 500ml x24,20
+SO-880741,DR-240499,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-16,17:00,Paracetamol 500mg x100 (box),50
+SO-880741,DR-240499,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-16,17:00,Vitamin C 500mg x60,10
+SO-880754,DR-240506,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-06,16:00,Coco Jam 250g x24,30
+SO-880754,DR-240506,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-06,16:00,Calamansi Juice 1L x12,10
+SO-880754,DR-240506,Luntian Foods,Kalye Grocers - Quezon City,Northline Trucking,Manila North,2026-11-06,16:00,Banana Chips 100g x48,40
+SO-880767,DR-240513,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-19,16:00,Banana Chips 100g x48,20
+SO-880767,DR-240513,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-19,16:00,Coco Jam 250g x24,10
+SO-880767,DR-240513,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-19,16:00,Calamansi Juice 1L x12,24
+SO-880780,DR-240520,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-11,16:00,Calamansi Juice 1L x12,50
+SO-880780,DR-240520,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-11,16:00,Banana Chips 100g x48,30
+SO-880793,DR-240527,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-03,17:00,Paracetamol 500mg x100 (box),10
+SO-880793,DR-240527,MediLuz Pharma,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-03,17:00,Vitamin C 500mg x60,20
+SO-880806,DR-240534,Brightwell Home Care,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-14,17:00,Fabcon 900ml x12,20
+SO-880806,DR-240534,Brightwell Home Care,Sugbo Fresh Market - Mandaue,Bayside Haulage,Cebu,2026-11-14,17:00,Dish Liquid 500ml x24,20
+SO-880819,DR-240541,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-10,16:00,Banana Chips 100g x48,30
+SO-880819,DR-240541,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-10,16:00,Calamansi Juice 1L x12,20
+SO-880819,DR-240541,Luntian Foods,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-10,16:00,Coco Jam 250g x24,30
+SO-880832,DR-240548,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-09,16:00,Calamansi Juice 1L x12,40
+SO-880832,DR-240548,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-09,16:00,Banana Chips 100g x48,30
+SO-880832,DR-240548,Luntian Foods,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-09,16:00,Coco Jam 250g x24,50
+SO-880845,DR-240555,Luntian Foods,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-15,16:00,Calamansi Juice 1L x12,10
+SO-880845,DR-240555,Luntian Foods,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-15,16:00,Coco Jam 250g x24,50
+SO-880845,DR-240555,Luntian Foods,Bayanihan Supermart - Pasig,Bayside Haulage,Manila North,2026-11-15,16:00,Banana Chips 100g x48,10
+SO-880858,DR-240562,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-07,17:00,Laundry Powder 1kg x12,10
+SO-880858,DR-240562,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-07,17:00,Dish Liquid 500ml x24,30
+SO-880858,DR-240562,Brightwell Home Care,Kalye Grocers - Quezon City,Islas Freight,Manila North,2026-11-07,17:00,Fabcon 900ml x12,20
+SO-880871,DR-240569,Luntian Foods,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-04,16:00,Coco Jam 250g x24,50
+SO-880871,DR-240569,Luntian Foods,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-04,16:00,Calamansi Juice 1L x12,24
+SO-880871,DR-240569,Luntian Foods,Mabuhay Mart - Sta. Rosa,Islas Freight,Calamba DC,2026-11-04,16:00,Banana Chips 100g x48,20
+SO-880884,DR-240576,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-22,16:00,Banana Chips 100g x48,50
+SO-880884,DR-240576,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-22,16:00,Calamansi Juice 1L x12,50
+SO-880884,DR-240576,Luntian Foods,Kalye Grocers - Quezon City,Bayside Haulage,Manila North,2026-11-22,16:00,Coco Jam 250g x24,10
+SO-880897,DR-240583,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-06,17:00,Fabcon 900ml x12,20
+SO-880897,DR-240583,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-06,17:00,Dish Liquid 500ml x24,24
+SO-880897,DR-240583,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-06,17:00,Laundry Powder 1kg x12,40
+SO-880910,DR-240590,Brightwell Home Care,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,Fabcon 900ml x12,20
+SO-880910,DR-240590,Brightwell Home Care,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,Dish Liquid 500ml x24,24
+SO-880910,DR-240590,Brightwell Home Care,Bayanihan Supermart - Pasig,Islas Freight,Manila North,2026-11-08,17:00,Laundry Powder 1kg x12,10
+SO-880923,DR-240597,Brightwell Home Care,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-03,17:00,Laundry Powder 1kg x12,24
+SO-880923,DR-240597,Brightwell Home Care,PureCare Pharmacy - Cebu City,Bayside Haulage,Cebu,2026-11-03,17:00,Fabcon 900ml x12,50
+SO-880936,DR-240604,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-18,17:00,Dish Liquid 500ml x24,50
+SO-880936,DR-240604,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-18,17:00,Fabcon 900ml x12,40
+SO-880949,DR-240611,Brightwell Home Care,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-19,17:00,Dish Liquid 500ml x24,20
+SO-880949,DR-240611,Brightwell Home Care,Tindahan Plus - Calamba,Northline Trucking,Calamba DC,2026-11-19,17:00,Laundry Powder 1kg x12,20
+SO-880962,DR-240618,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-26,17:00,Dish Liquid 500ml x24,50
+SO-880962,DR-240618,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-26,17:00,Fabcon 900ml x12,40
+SO-880962,DR-240618,Brightwell Home Care,Durian Grocers - Tagum,Islas Freight,Davao,2026-11-26,17:00,Laundry Powder 1kg x12,50
+SO-880975,DR-240625,MediLuz Pharma,Isla Retail Hub - Davao,Islas Freight,Davao,2026-11-23,17:00,Vitamin C 500mg x60,10
+SO-880975,DR-240625,MediLuz Pharma,Isla Retail Hub - Davao,Islas Freight,Davao,2026-11-23,17:00,Paracetamol 500mg x100 (box),50
+SO-880988,DR-240632,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-17,17:00,Fabcon 900ml x12,30
+SO-880988,DR-240632,Brightwell Home Care,Bayanihan Supermart - Pasig,Northline Trucking,Manila North,2026-11-17,17:00,Dish Liquid 500ml x24,40
+SO-881001,DR-240639,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-18,17:00,Paracetamol 500mg x100 (box),30
+SO-881001,DR-240639,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-18,17:00,ORS Sachets x50,10
+SO-881001,DR-240639,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-18,17:00,Vitamin C 500mg x60,40
+SO-881014,DR-240646,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-24,17:00,ORS Sachets x50,40
+SO-881014,DR-240646,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-24,17:00,Paracetamol 500mg x100 (box),30
+SO-881014,DR-240646,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Northline Trucking,Calamba DC,2026-11-24,17:00,Vitamin C 500mg x60,20
+SO-881027,DR-240653,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-21,17:00,Vitamin C 500mg x60,24
+SO-881027,DR-240653,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-21,17:00,ORS Sachets x50,30
+SO-881027,DR-240653,MediLuz Pharma,Mabuhay Mart - Sta. Rosa,Bayside Haulage,Calamba DC,2026-11-21,17:00,Paracetamol 500mg x100 (box),24

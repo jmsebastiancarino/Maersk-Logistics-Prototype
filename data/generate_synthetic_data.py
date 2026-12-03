@@ -4,6 +4,7 @@ ILLUSTRATIVE ONLY - no Maersk data. Output: data/synthetic_weekly_volumes.csv
 Columns: week, site, segment, orders, pallets_in, pallets_out, trucks,
          is_holiday, is_payday, typhoon
 """
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -14,7 +15,8 @@ OUT = Path(__file__).parent / "synthetic_weekly_volumes.csv"
 WEEKS = pd.date_range("2024-01-01", "2026-11-23", freq="W-MON")  # 152 weeks to latest actual
 
 # Base weekly orders per site x segment (illustrative scale)
-SITES = {"Calamba DC": 1.00, "Manila North": 0.70, "Cebu": 0.45, "Davao": 0.30}
+REF = json.loads((Path(__file__).resolve().parent.parent / "shared" / "reference.json").read_text())
+SITES = {k: v["volume_scale"] for k, v in REF["sites"].items()}
 SEGMENTS = {
     "FMCG": {"base": 900, "dec_peak": 0.45, "payday": 0.10, "pallets_per_order": 1.6},
     "F&B": {"base": 650, "dec_peak": 0.55, "payday": 0.08, "pallets_per_order": 1.3},
@@ -22,7 +24,7 @@ SEGMENTS = {
     "Retail": {"base": 500, "dec_peak": 0.60, "payday": 0.12, "pallets_per_order": 1.1},
 }
 # Typhoon exposure by site (Visayas/Luzon higher)
-TYPHOON_EXPOSURE = {"Calamba DC": 0.6, "Manila North": 0.8, "Cebu": 1.0, "Davao": 0.2}
+TYPHOON_EXPOSURE = {k: v["typhoon_exposure"] for k, v in REF["sites"].items()}
 
 # PH holidays (week containing the date)
 HOLIDAYS = pd.to_datetime([

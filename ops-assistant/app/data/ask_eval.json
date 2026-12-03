@@ -1,0 +1,294 @@
+{
+ "data": {
+  "n": 11,
+  "routed": 11,
+  "correct": 11
+ },
+ "rules": {
+  "n": 17,
+  "routed": 17,
+  "found_top3": 16
+ },
+ "rows": [
+  {
+   "type": "data",
+   "question": "How many trucks does Calamba need the week of 14 Dec?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "260",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Calamba DC needs about 260 outbound trucks the week of 14 Dec."
+  },
+  {
+   "type": "data",
+   "question": "What headcount does Cebu need next week?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "20",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Cebu needs 20 warehouse staff the week of 30 Nov (4,790 pallet moves)."
+  },
+  {
+   "type": "data",
+   "question": "Is Manila North over capacity the week of 28 Dec?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "99%",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Manila North runs at 99% of handling capacity the week of 28 Dec, above the 95% limit."
+  },
+  {
+   "type": "data",
+   "question": "Which are the peak weeks for Davao?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "6 weeks above 95%",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Davao has 6 weeks above 95% capacity: 30 Nov, 7 Dec, 14 Dec, 28 Dec, 25 Jan, 8 Feb."
+  },
+  {
+   "type": "data",
+   "question": "How is Bayside Haulage performing?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "33%",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Bayside Haulage: exceptions on 33% of 27 trips, on-time 85%, unsigned 11%. Action: shift peak-week volume away (On-time 85% is below 90% (HSA-01 §3); Unsigned receipts 11% are above 10% (HSA-01 §5); Exception rate 33% is above the network average 20%)."
+  },
+  {
+   "type": "data",
+   "question": "Should we move trucks away from Bayside at Cebu in peak weeks?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "/move \\d+ trucks from Bayside/",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Bayside Haulage: exceptions on 33% of 27 trips, on-time 85%, unsigned 11%. Action: shift peak-week volume away (On-time 85% is below 90% (HSA-01 §3); Unsigned receipts 11% are above 10% (HSA-01 §5); Exception rate 33% is above the network average 20%). Cebu, week of 30 Nov (108 trucks): move 12 trucks from Bayside Haulage; others at surge limit, 29 trucks stay. Plan: Bayside Haulage 71, Islas Freight 37 trucks. Cebu, week of 7 Dec (115 trucks): move 13 trucks from Bayside Haulage; others at surge limit, 31 trucks stay. Plan: Bayside Haulage 75, Islas Freight 40 trucks. Cebu, week of 14 Dec (127 trucks): move 15 trucks from Bayside Haulage; others at surge limit, 34 trucks stay. Plan: Bayside Haulage 83, Islas Freight 44 trucks. Cebu, week of 28 Dec (120 trucks): move 14 trucks from Bayside Haulage; others at surge limit, 32 trucks stay. Plan: Bayside Haulage 78, Islas Freight 42 trucks. Cebu, week of 8 Feb (101 trucks): move 12 trucks from Bayside Haulage; others at surge limit, 27 trucks stay. Plan: Bayside Haulage 66, Islas Freight 35 trucks. Cebu, week of 15 Feb (94 trucks): move 11 trucks from Bayside Haulage; others at surge limit, 25 trucks stay. Plan: Bayside Haulage 61, Islas Freight 33 trucks. Cebu has 6 weeks above 95% capacity: 30 Nov, 7 Dec, 14 Dec, 28 Dec, 8 Feb, 15 Feb."
+  },
+  {
+   "type": "data",
+   "question": "How many delivery receipts will Calamba process next week, and how many hours with AI?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "456",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Calamba DC expects 456 delivery receipts the week of 30 Nov: about 28 for human review and 79 exceptions; 9.5 staff hours with AI reading vs 45.6 by manual keying."
+  },
+  {
+   "type": "data",
+   "question": "What is the open backlog in Davao?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "0 awaiting human review",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "Davao has 2 receipts with exceptions, 0 awaiting human review and 0 escalations (Nov sample)."
+  },
+  {
+   "type": "data",
+   "question": "How many trucks does Calamba need the week of 15 Mar?",
+   "expected_route": "data",
+   "route": "data",
+   "expected": "outside the 12-week forecast",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "That week is outside the 12-week forecast (30 Nov to 15 Feb)."
+  },
+  {
+   "type": "data",
+   "question": "Can the client still claim for DR-240247, and by when?",
+   "expected_route": "receipt",
+   "route": "receipt",
+   "expected": "deadline",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "DR-240247 (Luntian Foods, Davao, Islas Freight, delivered 7 Nov 2026) shows a shortage: Banana Chips 100g x48: 4 short. Luntian Foods can claim within 7 calendar days, so the deadline is 14 Nov 2026. That deadline has passed; a late claim needs the Operations Supervisor."
+  },
+  {
+   "type": "data",
+   "question": "What should we do about DR-240156?",
+   "expected_route": "receipt",
+   "route": "receipt",
+   "expected": "DR-240156",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "DR-240156 (MediLuz Pharma, Cebu, Bayside Haulage, delivered 15 Nov 2026) shows damage, a shortage and no signature: ORS Sachets x50: 2 damaged; Paracetamol 500mg x100 (box): 5 short; no consignee signature. MediLuz Pharma can claim within 3 calendar days, so the deadline is 18 Nov 2026. That deadline has passed; a late claim needs the Operations Supervisor. MediLuz requires a licensed pharmacist or authorised receiver to sign; report the unsigned delivery to the client within 24 hours."
+  },
+  {
+   "type": "rules",
+   "question": "How long does the haulier have to return signed DR copies?",
+   "expected_route": "rules or both",
+   "route": "both",
+   "expected": "SOP-DEL-01 §2, HSA-01 §1",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §1, SOP-DEL-01 §2, SOP-DEL-01 §1"
+  },
+  {
+   "type": "rules",
+   "question": "What is the deduction if a haulier returns a DR late?",
+   "expected_route": "rules or both",
+   "route": "both",
+   "expected": "HSA-01 §1",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §1, SOP-DEL-01 §5, HSA-01 §4"
+  },
+  {
+   "type": "rules",
+   "question": "By when must a shortage be reported to the client's account coordinator?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §3",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §3, SOP-DEL-01 §4, SOP-DEL-01 §7"
+  },
+  {
+   "type": "rules",
+   "question": "How many photos must the driver take of damaged goods?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §4",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §4, SOP-DEL-01 §1, CSA-LUNTIAN §4"
+  },
+  {
+   "type": "rules",
+   "question": "What counts as a late delivery?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §5",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §5, HSA-01 §1, SOP-DEL-01 §1"
+  },
+  {
+   "type": "rules",
+   "question": "Is a delay during typhoon signal no. 2 excused?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §5, HSA-01 §3",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §3, SOP-DEL-01 §5, CSA-MEDILUZ §6"
+  },
+  {
+   "type": "rules",
+   "question": "Can the driver leave goods with the security guard?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §6, CSA-LUNTIAN §5",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §6, CSA-LUNTIAN §5, SOP-DEL-01 §4"
+  },
+  {
+   "type": "rules",
+   "question": "When should a delivery exception be escalated to the Operations Supervisor?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §7",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §7, SOP-DEL-01 §1, SOP-DEL-01 §8"
+  },
+  {
+   "type": "rules",
+   "question": "How long are scanned DRs kept?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "SOP-DEL-01 §8",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "SOP-DEL-01 §8, SOP-DEL-01 §1, CSA-MEDILUZ §5"
+  },
+  {
+   "type": "rules",
+   "question": "What is Luntian Foods' delivery window end time?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "CSA-LUNTIAN §2",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "CSA-LUNTIAN §2, SOP-DEL-01 §5, CSA-LUNTIAN §3"
+  },
+  {
+   "type": "rules",
+   "question": "How many days does Luntian Foods have to file a shortage claim?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "CSA-LUNTIAN §4",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "CSA-LUNTIAN §4, CSA-MEDILUZ §3, SOP-DEL-01 §3"
+  },
+  {
+   "type": "rules",
+   "question": "What happens to wet food cartons for Luntian?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "CSA-LUNTIAN §4",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "CSA-LUNTIAN §4, CSA-MEDILUZ §5, SOP-DEL-01 §4"
+  },
+  {
+   "type": "rules",
+   "question": "Within how many days can MediLuz Pharma file a damage claim?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "CSA-MEDILUZ §3",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "CSA-MEDILUZ §3, CSA-LUNTIAN §4, SOP-DEL-01 §7"
+  },
+  {
+   "type": "rules",
+   "question": "Who is allowed to sign MediLuz delivery receipts?",
+   "expected_route": "rules or both",
+   "route": "rules",
+   "expected": "CSA-MEDILUZ §4",
+   "routeOk": true,
+   "answerOk": false,
+   "answer": "SOP-DEL-01 §1, SOP-DEL-01 §2, CSA-MEDILUZ §3"
+  },
+  {
+   "type": "rules",
+   "question": "What is the haulier's liability cap per trip?",
+   "expected_route": "rules or both",
+   "route": "both",
+   "expected": "HSA-01 §2",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §2, HSA-01 §1, HSA-01 §3"
+  },
+  {
+   "type": "rules",
+   "question": "What happens if a haulier's on-time rate is below 90% for two months?",
+   "expected_route": "rules or both",
+   "route": "both",
+   "expected": "HSA-01 §3",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §3, HSA-01 §4, HSA-01 §1"
+  },
+  {
+   "type": "rules",
+   "question": "What is on the haulier monthly scorecard?",
+   "expected_route": "rules or both",
+   "route": "both",
+   "expected": "HSA-01 §4",
+   "routeOk": true,
+   "answerOk": true,
+   "answer": "HSA-01 §4, CSA-LUNTIAN §6, CSA-MEDILUZ §6"
+  }
+ ]
+}

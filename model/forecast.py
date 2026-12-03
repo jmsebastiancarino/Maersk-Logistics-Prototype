@@ -21,15 +21,14 @@ MEASURES = ["orders", "pallets_in", "pallets_out", "trucks"]
 HISTORY_WEEKS = 52
 
 # --- Planning assumptions (illustrative) ---------------------------------
-PALLETS_PER_WORKER_WEEK = 240        # 6 shifts x 40 pallet moves
-TRUCK_SLOTS_PER_DOCK_WEEK = 60       # loading slots per dock door per week
-WEEKLY_HANDLING_CAPACITY = {         # pallet moves (in + out) per week
-    "Calamba DC": 9500, "Manila North": 6600, "Cebu": 4200, "Davao": 2900,
-}
+REF = json.loads((ROOT / "shared" / "reference.json").read_text())
+PALLETS_PER_WORKER_WEEK = REF["planning"]["pallets_per_worker_week"]
+TRUCK_SLOTS_PER_DOCK_WEEK = REF["planning"]["truck_slots_per_dock_week"]
+WEEKLY_HANDLING_CAPACITY = {k: v["weekly_handling_capacity"] for k, v in REF["sites"].items()}
 ASSUMPTIONS = {
     "pallets_per_worker_week": PALLETS_PER_WORKER_WEEK,
     "truck_slots_per_dock_week": TRUCK_SLOTS_PER_DOCK_WEEK,
-    "pallets_per_truck": 22,
+    "pallets_per_truck": REF["planning"]["pallets_per_truck"],
     "weekly_handling_capacity": WEEKLY_HANDLING_CAPACITY,
 }
 FEATURE_LABELS = {

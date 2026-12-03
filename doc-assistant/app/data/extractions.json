@@ -1,10 +1,10 @@
 {
  "metrics": {
   "mode": "simulated",
-  "precision": 0.968,
+  "precision": 1.0,
   "recall": 1.0,
-  "documents": 40,
-  "needs_review": 10
+  "documents": 80,
+  "needs_review": 5
  },
  "records": [
   {
@@ -12,24 +12,24 @@
    "sales_order": "SO-880000",
    "client": "Brightwell Home Care",
    "consignee": "Isla Retail Hub - Davao",
-   "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-03",
-   "time_received": "18:10",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-04",
+   "time_received": "10:50",
    "signed": true,
-   "receiver_name": "A. Cruz",
-   "remarks": "2 cs short - kulang; late dating 6:10pm",
+   "receiver_name": "R. Dela Pena",
+   "remarks": "1 ctns basa/damaged",
    "items": [
     {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 1
     },
     {
      "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 40,
-     "qty_received": 38,
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     }
    ],
@@ -42,94 +42,84 @@
    },
    "scan": "../corpus/scans/DR-240100.jpg",
    "exceptions": [
-    "late",
-    "shortage"
+    "damage"
    ],
    "notes": [
-    "Dish Liquid 500ml x24: 2 short",
-    "received 18:10, window ended 17:00"
+    "Laundry Powder 1kg x12: 1 damaged"
    ],
    "low_confidence": [],
    "status": "exception",
    "window_end": "17:00",
-   "affected_pct": 3.1,
+   "affected_pct": 1.7,
    "escalate": false
   },
   {
    "dr_number": "DR-240107",
    "sales_order": "SO-880013",
-   "client": "MediLuz Pharma",
-   "consignee": "Bayanihan Supermart - Pasig",
-   "origin_site": "Manila North",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-22",
-   "time_received": "16:35",
+   "client": "Brightwell Home Care",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-07",
+   "time_received": "14:05",
    "signed": true,
    "receiver_name": "A. Cruz",
-   "remarks": "3 ctns crushed",
+   "remarks": null,
    "items": [
     {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 10,
-     "qty_received": 10,
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Vitamin C 500mg x60",
+     "sku": "Dish Liquid 500ml x24",
      "qty_expected": 10,
      "qty_received": 10,
      "qty_damaged": 0
-    },
-    {
-     "sku": "ORS Sachets x50",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 3
     }
    ],
    "confidence": {
     "header": 0.96,
     "quantities": 0.92,
     "time_received": 0.92,
-    "signature": 0.97,
-    "remarks": 0.83
+    "signature": 0.65,
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240107.jpg",
-   "exceptions": [
-    "damage"
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [
+    "signature"
    ],
-   "notes": [
-    "ORS Sachets x50: 3 damaged"
-   ],
-   "low_confidence": [],
-   "status": "exception",
+   "status": "review",
    "window_end": "17:00",
-   "affected_pct": 4.3,
+   "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240114",
    "sales_order": "SO-880026",
    "client": "Brightwell Home Care",
-   "consignee": "Kalye Grocers - Quezon City",
+   "consignee": "Tindahan Plus - Calamba",
    "origin_site": "Calamba DC",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-23",
-   "time_received": "16:05",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-02",
+   "time_received": "14:20",
    "signed": true,
-   "receiver_name": "R. Dela Pena",
+   "receiver_name": "A. Cruz",
    "remarks": null,
    "items": [
     {
      "sku": "Fabcon 900ml x12",
-     "qty_expected": 10,
-     "qty_received": 10,
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 24,
-     "qty_received": 24,
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 40,
+     "qty_received": 40,
      "qty_damaged": 0
     }
    ],
@@ -152,30 +142,30 @@
   {
    "dr_number": "DR-240121",
    "sales_order": "SO-880039",
-   "client": "Brightwell Home Care",
-   "consignee": "Kalye Grocers - Quezon City",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
    "origin_site": "Manila North",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-10",
-   "time_received": "16:20",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-11",
+   "time_received": "14:05",
    "signed": true,
    "receiver_name": "R. Dela Pena",
    "remarks": null,
    "items": [
     {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 20,
-     "qty_received": 20,
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Fabcon 900ml x12",
+     "sku": "ORS Sachets x50",
      "qty_expected": 40,
      "qty_received": 40,
      "qty_damaged": 0
     },
     {
-     "sku": "Laundry Powder 1kg x12",
+     "sku": "Vitamin C 500mg x60",
      "qty_expected": 40,
      "qty_received": 40,
      "qty_damaged": 0
@@ -203,31 +193,25 @@
    "dr_number": "DR-240128",
    "sales_order": "SO-880052",
    "client": "Luntian Foods",
-   "consignee": "PureCare Pharmacy - Cebu City",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
    "origin_site": "Calamba DC",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-05",
-   "time_received": "18:40",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-03",
+   "time_received": "11:35",
    "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": "short 3 cases; late dating 6:40pm",
+   "receiver_name": "J. Santos",
+   "remarks": null,
    "items": [
     {
      "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 50,
-     "qty_received": 50,
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
      "sku": "Coco Jam 250g x24",
      "qty_expected": 40,
      "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 30,
-     "qty_received": 27,
      "qty_damaged": 0
     }
    ],
@@ -236,60 +220,48 @@
     "quantities": 0.96,
     "time_received": 0.92,
     "signature": 0.97,
-    "remarks": 0.86
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240128.jpg",
-   "exceptions": [
-    "late",
-    "shortage"
-   ],
-   "notes": [
-    "Banana Chips 100g x48: 3 short",
-    "received 18:40, window ended 16:00"
-   ],
+   "exceptions": [],
+   "notes": [],
    "low_confidence": [],
-   "status": "exception",
+   "status": "clean",
    "window_end": "16:00",
-   "affected_pct": 2.5,
+   "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240135",
    "sales_order": "SO-880065",
-   "client": "Luntian Foods",
-   "consignee": "PureCare Pharmacy - Cebu City",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
    "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-18",
-   "time_received": "13:05",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-23",
+   "time_received": "14:35",
    "signed": true,
-   "receiver_name": "R. Dela Pena",
+   "receiver_name": "J. Santos",
    "remarks": null,
    "items": [
     {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 40,
-     "qty_received": 40,
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     },
     {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 50,
-     "qty_received": 50,
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.96,
-    "quantities": 0.61,
-    "time_received": 0.88,
-    "signature": 0.9,
+    "header": 0.97,
+    "quantities": 0.64,
+    "time_received": 0.87,
+    "signature": 0.93,
     "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240135.jpg",
@@ -299,358 +271,28 @@
     "quantities"
    ],
    "status": "review",
-   "window_end": "16:00",
+   "window_end": "17:00",
    "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240142",
    "sales_order": "SO-880078",
-   "client": "Luntian Foods",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Calamba DC",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-06",
-   "time_received": "09:50",
-   "signed": true,
-   "receiver_name": "J. Santos",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.99,
-    "quantities": 0.97,
-    "time_received": 0.95,
-    "signature": 0.96,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240142.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [],
-   "status": "clean",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240149",
-   "sales_order": "SO-880091",
-   "client": "Brightwell Home Care",
-   "consignee": "Bayanihan Supermart - Pasig",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-19",
-   "time_received": "09:50",
-   "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Laundry Powder 1kg x12",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.96,
-    "quantities": 0.89,
-    "time_received": 0.85,
-    "signature": 0.97,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240149.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [],
-   "status": "clean",
-   "window_end": "17:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240156",
-   "sales_order": "SO-880104",
-   "client": "Luntian Foods",
-   "consignee": "Tindahan Plus - Calamba",
-   "origin_site": "Calamba DC",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-19",
-   "time_received": "09:50",
-   "signed": true,
-   "receiver_name": "J. Santos",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.98,
-    "quantities": 0.74,
-    "time_received": 0.96,
-    "signature": 0.98,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240156.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [
-    "quantities"
-   ],
-   "status": "review",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240163",
-   "sales_order": "SO-880117",
-   "client": "Luntian Foods",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-19",
-   "time_received": "11:50",
-   "signed": true,
-   "receiver_name": "A. Cruz",
-   "remarks": "4 cs dented, tinanggap pa rin",
-   "items": [
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 4
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.9,
-    "time_received": 0.93,
-    "signature": 0.7,
-    "remarks": 0.89
-   },
-   "scan": "../corpus/scans/DR-240163.jpg",
-   "exceptions": [
-    "damage"
-   ],
-   "notes": [
-    "Coco Jam 250g x24: 4 damaged"
-   ],
-   "low_confidence": [
-    "signature"
-   ],
-   "status": "review",
-   "window_end": "16:00",
-   "affected_pct": 5.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240170",
-   "sales_order": "SO-880130",
-   "client": "Luntian Foods",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-24",
-   "time_received": "14:05",
-   "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.96,
-    "quantities": 0.89,
-    "time_received": 0.84,
-    "signature": 0.94,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240170.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [],
-   "status": "clean",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240177",
-   "sales_order": "SO-880143",
-   "client": "Brightwell Home Care",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-19",
-   "time_received": "13:20",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Laundry Powder 1kg x12",
-     "qty_expected": 30,
-     "qty_received": 30,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.96,
-    "quantities": 0.94,
-    "time_received": 0.84,
-    "signature": 0.94,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240177.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [],
-   "status": "clean",
-   "window_end": "17:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240184",
-   "sales_order": "SO-880156",
-   "client": "Luntian Foods",
-   "consignee": "Isla Retail Hub - Davao",
-   "origin_site": "Manila North",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-21",
-   "time_received": "19:40",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": "arrived 7:40pm, after cut-off",
-   "items": [
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.98,
-    "quantities": 0.88,
-    "time_received": 0.91,
-    "signature": 0.99,
-    "remarks": 0.92
-   },
-   "scan": "../corpus/scans/DR-240184.jpg",
-   "exceptions": [
-    "late"
-   ],
-   "notes": [
-    "received 19:40, window ended 16:00"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240191",
-   "sales_order": "SO-880169",
    "client": "MediLuz Pharma",
-   "consignee": "Isla Retail Hub - Davao",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
    "origin_site": "Calamba DC",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-27",
-   "time_received": "15:35",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-03",
+   "time_received": "12:20",
    "signed": true,
-   "receiver_name": "A. Cruz",
-   "remarks": "3 ctns basa/damaged",
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
    "items": [
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
     {
      "sku": "ORS Sachets x50",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 3
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
     },
     {
      "sku": "Vitamin C 500mg x60",
@@ -660,38 +302,192 @@
     }
    ],
    "confidence": {
-    "header": 0.97,
-    "quantities": 0.9,
+    "header": 0.96,
+    "quantities": 0.97,
     "time_received": 0.97,
-    "signature": 0.9,
-    "remarks": 0.93
+    "signature": 0.98,
+    "remarks": 0.99
    },
-   "scan": "../corpus/scans/DR-240191.jpg",
+   "scan": "../corpus/scans/DR-240142.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240149",
+   "sales_order": "SO-880091",
+   "client": "Luntian Foods",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-24",
+   "time_received": "20:10",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": "late - 8:10pm",
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.89,
+    "time_received": 0.88,
+    "signature": 0.91,
+    "remarks": 0.92
+   },
+   "scan": "../corpus/scans/DR-240149.jpg",
    "exceptions": [
-    "damage"
+    "late"
    ],
    "notes": [
-    "ORS Sachets x50: 3 damaged"
+    "received 20:10, window ended 16:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240156",
+   "sales_order": "SO-880104",
+   "client": "MediLuz Pharma",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-15",
+   "time_received": "09:35",
+   "signed": false,
+   "receiver_name": null,
+   "remarks": "5 cs short - kulang; 2 ctns crushed; no one to sign, guard lang",
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 2
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 25,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.9,
+    "time_received": 0.96,
+    "signature": 0.98,
+    "remarks": 0.82
+   },
+   "scan": "../corpus/scans/DR-240156.jpg",
+   "exceptions": [
+    "damage",
+    "shortage",
+    "unsigned"
+   ],
+   "notes": [
+    "ORS Sachets x50: 2 damaged",
+    "Paracetamol 500mg x100 (box): 5 short",
+    "no consignee signature"
    ],
    "low_confidence": [],
    "status": "exception",
    "window_end": "17:00",
-   "affected_pct": 3.3,
+   "affected_pct": 7.4,
    "escalate": false
   },
   {
-   "dr_number": "DR-240198",
-   "sales_order": "SO-880182",
+   "dr_number": "DR-240163",
+   "sales_order": "SO-880117",
    "client": "Brightwell Home Care",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-19",
-   "time_received": "13:05",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-22",
+   "time_received": "16:05",
    "signed": true,
    "receiver_name": "J. Santos",
    "remarks": null,
    "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.91,
+    "time_received": 0.97,
+    "signature": 0.94,
+    "remarks": 0.71
+   },
+   "scan": "../corpus/scans/DR-240163.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [
+    "remarks"
+   ],
+   "status": "review",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240170",
+   "sales_order": "SO-880130",
+   "client": "Brightwell Home Care",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-10",
+   "time_received": "09:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
     {
      "sku": "Laundry Powder 1kg x12",
      "qty_expected": 10,
@@ -700,22 +496,204 @@
     },
     {
      "sku": "Fabcon 900ml x12",
-     "qty_expected": 30,
-     "qty_received": 30,
+     "qty_expected": 10,
+     "qty_received": 10,
      "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.89,
+    "time_received": 0.85,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240170.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240177",
+   "sales_order": "SO-880143",
+   "client": "MediLuz Pharma",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-13",
+   "time_received": "14:20",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": "1 ctns basa/damaged",
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 1
     },
     {
-     "sku": "Dish Liquid 500ml x24",
+     "sku": "Paracetamol 500mg x100 (box)",
      "qty_expected": 40,
      "qty_received": 40,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.97,
-    "quantities": 0.97,
-    "time_received": 0.84,
+    "header": 0.98,
+    "quantities": 0.87,
+    "time_received": 0.87,
+    "signature": 0.91,
+    "remarks": 0.83
+   },
+   "scan": "../corpus/scans/DR-240177.jpg",
+   "exceptions": [
+    "damage"
+   ],
+   "notes": [
+    "Vitamin C 500mg x60: 1 damaged"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "17:00",
+   "affected_pct": 1.2,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240184",
+   "sales_order": "SO-880156",
+   "client": "Brightwell Home Care",
+   "consignee": "Sugbo Fresh Market - Mandaue",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-25",
+   "time_received": "15:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.92,
+    "time_received": 0.9,
     "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240184.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240191",
+   "sales_order": "SO-880169",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-23",
+   "time_received": "18:40",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": "late dating 6:40pm",
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.93,
+    "time_received": 0.86,
+    "signature": 0.94,
+    "remarks": 0.85
+   },
+   "scan": "../corpus/scans/DR-240191.jpg",
+   "exceptions": [
+    "late"
+   ],
+   "notes": [
+    "received 18:40, window ended 17:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240198",
+   "sales_order": "SO-880182",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-19",
+   "time_received": "16:50",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.95,
+    "time_received": 0.88,
+    "signature": 0.98,
     "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240198.jpg",
@@ -731,134 +709,164 @@
    "dr_number": "DR-240205",
    "sales_order": "SO-880195",
    "client": "Brightwell Home Care",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Calamba DC",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-21",
-   "time_received": "13:50",
-   "signed": false,
-   "receiver_name": null,
-   "remarks": "4 ctns crushed; consignee not around",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-17",
+   "time_received": "09:20",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
    "items": [
     {
-     "sku": "Laundry Powder 1kg x12",
-     "qty_expected": 24,
-     "qty_received": 24,
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 40,
+     "qty_received": 40,
      "qty_damaged": 0
     },
     {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 30,
-     "qty_received": 30,
-     "qty_damaged": 4
-    },
-    {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 30,
-     "qty_received": 30,
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 50,
+     "qty_received": 50,
      "qty_damaged": 0
     }
    ],
    "confidence": {
     "header": 0.97,
-    "quantities": 0.62,
-    "time_received": 0.85,
+    "quantities": 0.95,
+    "time_received": 0.92,
     "signature": 0.91,
-    "remarks": 0.88
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240205.jpg",
-   "exceptions": [
-    "damage",
-    "unsigned"
-   ],
-   "notes": [
-    "Dish Liquid 500ml x24: 4 damaged",
-    "no consignee signature"
-   ],
-   "low_confidence": [
-    "quantities"
-   ],
-   "status": "review",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
    "window_end": "17:00",
-   "affected_pct": 4.8,
+   "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240212",
    "sales_order": "SO-880208",
    "client": "Luntian Foods",
-   "consignee": "Isla Retail Hub - Davao",
-   "origin_site": "Manila North",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-14",
-   "time_received": "15:50",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-22",
+   "time_received": "14:35",
    "signed": true,
    "receiver_name": "R. Dela Pena",
-   "remarks": "2 ctns basa/damaged",
+   "remarks": null,
    "items": [
     {
      "sku": "Banana Chips 100g x48",
-     "qty_expected": 40,
-     "qty_received": 40,
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     },
     {
      "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 2
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
     }
    ],
    "confidence": {
     "header": 0.96,
-    "quantities": 0.87,
-    "time_received": 0.85,
-    "signature": 0.95,
-    "remarks": 0.85
+    "quantities": 0.89,
+    "time_received": 0.94,
+    "signature": 0.93,
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240212.jpg",
-   "exceptions": [
-    "damage"
-   ],
-   "notes": [
-    "Calamansi Juice 1L x12: 2 damaged"
-   ],
+   "exceptions": [],
+   "notes": [],
    "low_confidence": [],
-   "status": "exception",
+   "status": "clean",
    "window_end": "16:00",
-   "affected_pct": 2.2,
+   "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240219",
    "sales_order": "SO-880221",
-   "client": "Brightwell Home Care",
-   "consignee": "Mabuhay Mart - Sta. Rosa",
-   "origin_site": "Calamba DC",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-19",
-   "time_received": "13:50",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-04",
+   "time_received": "09:35",
    "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": "short 2 cases; 2 ctns crushed",
+   "receiver_name": "M. Reyes",
+   "remarks": null,
    "items": [
     {
-     "sku": "Fabcon 900ml x12",
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
      "qty_expected": 30,
      "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 50,
-     "qty_received": 48,
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.87,
+    "time_received": 0.92,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240219.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240226",
+   "sales_order": "SO-880234",
+   "client": "Luntian Foods",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-02",
+   "time_received": "10:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Laundry Powder 1kg x12",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 2
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
     }
    ],
    "confidence": {
@@ -866,117 +874,61 @@
     "quantities": 0.91,
     "time_received": 0.96,
     "signature": 0.94,
-    "remarks": 0.89
-   },
-   "scan": "../corpus/scans/DR-240219.jpg",
-   "exceptions": [
-    "damage",
-    "shortage"
-   ],
-   "notes": [
-    "Dish Liquid 500ml x24: 2 short",
-    "Laundry Powder 1kg x12: 2 damaged"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "17:00",
-   "affected_pct": 4.4,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240226",
-   "sales_order": "SO-880234",
-   "client": "Luntian Foods",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-26",
-   "time_received": "14:20",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": "4 cs short - kulang; 1 ctns basa/damaged",
-   "items": [
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 10,
-     "qty_received": 6,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 1
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.96,
-    "quantities": 0.88,
-    "time_received": 0.96,
-    "signature": 0.71,
-    "remarks": 0.85
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240226.jpg",
-   "exceptions": [
-    "damage",
-    "shortage"
-   ],
-   "notes": [
-    "Calamansi Juice 1L x12: 4 short",
-    "Banana Chips 100g x48: 1 damaged"
-   ],
-   "low_confidence": [
-    "signature"
-   ],
-   "status": "review",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
    "window_end": "16:00",
-   "affected_pct": 4.5,
+   "affected_pct": 0.0,
    "escalate": false
   },
   {
    "dr_number": "DR-240233",
    "sales_order": "SO-880247",
    "client": "Luntian Foods",
-   "consignee": "Tindahan Plus - Calamba",
+   "consignee": "Sugbo Fresh Market - Mandaue",
    "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-07",
-   "time_received": "14:35",
-   "signed": true,
-   "receiver_name": "A. Cruz",
-   "remarks": null,
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-17",
+   "time_received": "18:40",
+   "signed": false,
+   "receiver_name": null,
+   "remarks": "arrived 6:40pm, after cut-off; no one to sign, guard lang",
    "items": [
     {
      "sku": "Banana Chips 100g x48",
-     "qty_expected": 40,
-     "qty_received": 40,
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
      "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 10,
-     "qty_received": 10,
+     "qty_expected": 40,
+     "qty_received": 40,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.99,
+    "header": 0.98,
     "quantities": 0.88,
-    "time_received": 0.96,
+    "time_received": 0.86,
     "signature": 0.98,
-    "remarks": 0.99
+    "remarks": 0.93
    },
    "scan": "../corpus/scans/DR-240233.jpg",
-   "exceptions": [],
-   "notes": [],
+   "exceptions": [
+    "late",
+    "unsigned"
+   ],
+   "notes": [
+    "received 18:40, window ended 16:00",
+    "no consignee signature"
+   ],
    "low_confidence": [],
-   "status": "clean",
+   "status": "exception",
    "window_end": "16:00",
    "affected_pct": 0.0,
    "escalate": false
@@ -985,132 +937,42 @@
    "dr_number": "DR-240240",
    "sales_order": "SO-880260",
    "client": "MediLuz Pharma",
-   "consignee": "Bayanihan Supermart - Pasig",
-   "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
    "delivery_date": "2026-11-04",
-   "time_received": "19:10",
+   "time_received": "11:20",
    "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": "arrived 7:10pm, after cut-off",
-   "items": [
-    {
-     "sku": "ORS Sachets x50",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.97,
-    "quantities": 0.87,
-    "time_received": 0.85,
-    "signature": 0.99,
-    "remarks": 0.85
-   },
-   "scan": "../corpus/scans/DR-240240.jpg",
-   "exceptions": [
-    "late"
-   ],
-   "notes": [
-    "received 19:10, window ended 17:00"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "17:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240247",
-   "sales_order": "SO-880273",
-   "client": "Luntian Foods",
-   "consignee": "Tindahan Plus - Calamba",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-27",
-   "time_received": "10:35",
-   "signed": true,
-   "receiver_name": "L. Bautista",
+   "receiver_name": "M. Reyes",
    "remarks": null,
    "items": [
     {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
+     "sku": "Paracetamol 500mg x100 (box)",
      "qty_expected": 24,
      "qty_received": 24,
      "qty_damaged": 0
     },
     {
-     "sku": "Banana Chips 100g x48",
+     "sku": "ORS Sachets x50",
      "qty_expected": 24,
      "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 50,
+     "qty_received": 50,
      "qty_damaged": 0
     }
    ],
    "confidence": {
     "header": 0.96,
-    "quantities": 0.95,
-    "time_received": 0.92,
-    "signature": 0.93,
-    "remarks": 0.73
-   },
-   "scan": "../corpus/scans/DR-240247.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [
-    "remarks"
-   ],
-   "status": "review",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240254",
-   "sales_order": "SO-880286",
-   "client": "MediLuz Pharma",
-   "consignee": "Bayanihan Supermart - Pasig",
-   "origin_site": "Calamba DC",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-26",
-   "time_received": "15:35",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "ORS Sachets x50",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.89,
-    "time_received": 0.91,
-    "signature": 0.98,
+    "quantities": 0.94,
+    "time_received": 0.96,
+    "signature": 0.92,
     "remarks": 0.99
    },
-   "scan": "../corpus/scans/DR-240254.jpg",
+   "scan": "../corpus/scans/DR-240240.jpg",
    "exceptions": [],
    "notes": [],
    "low_confidence": [],
@@ -1120,268 +982,18 @@
    "escalate": false
   },
   {
-   "dr_number": "DR-240261",
-   "sales_order": "SO-880299",
-   "client": "MediLuz Pharma",
-   "consignee": "Mabuhay Mart - Sta. Rosa",
-   "origin_site": "Cebu",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-18",
-   "time_received": "10:05",
-   "signed": true,
-   "receiver_name": "J. Santos",
-   "remarks": "kulang 6 cs",
-   "items": [
-    {
-     "sku": "ORS Sachets x50",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 10,
-     "qty_received": 4,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.96,
-    "quantities": 0.96,
-    "time_received": 0.87,
-    "signature": 0.9,
-    "remarks": 0.85
-   },
-   "scan": "../corpus/scans/DR-240261.jpg",
-   "exceptions": [
-    "shortage"
-   ],
-   "notes": [
-    "Paracetamol 500mg x100 (box): 6 short"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "17:00",
-   "affected_pct": 12.0,
-   "escalate": true
-  },
-  {
-   "dr_number": "DR-240268",
-   "sales_order": "SO-880312",
-   "client": "Brightwell Home Care",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Manila North",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-26",
-   "time_received": "15:20",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": "4 cs short - kulang",
-   "items": [
-    {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Dish Liquid 500ml x24",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Laundry Powder 1kg x12",
-     "qty_expected": 20,
-     "qty_received": 16,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.88,
-    "time_received": 0.89,
-    "signature": 0.95,
-    "remarks": 0.84
-   },
-   "scan": "../corpus/scans/DR-240268.jpg",
-   "exceptions": [
-    "shortage"
-   ],
-   "notes": [
-    "Laundry Powder 1kg x12: 4 short"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "17:00",
-   "affected_pct": 7.4,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240275",
-   "sales_order": "SO-880325",
-   "client": "MediLuz Pharma",
-   "consignee": "Mabuhay Mart - Sta. Rosa",
-   "origin_site": "Manila North",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-26",
-   "time_received": "09:05",
-   "signed": false,
-   "receiver_name": null,
-   "remarks": "no one to sign, guard lang",
-   "items": [
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Vitamin C 500mg x60",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "ORS Sachets x50",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.99,
-    "quantities": 0.97,
-    "time_received": 0.93,
-    "signature": 0.96,
-    "remarks": 0.61
-   },
-   "scan": "../corpus/scans/DR-240275.jpg",
-   "exceptions": [
-    "unsigned"
-   ],
-   "notes": [
-    "no consignee signature"
-   ],
-   "low_confidence": [
-    "remarks"
-   ],
-   "status": "review",
-   "window_end": "17:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240282",
-   "sales_order": "SO-880338",
+   "dr_number": "DR-240247",
+   "sales_order": "SO-880273",
    "client": "Luntian Foods",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Calamba DC",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
    "haulier": "Islas Freight",
-   "delivery_date": "2026-11-16",
-   "time_received": "20:40",
-   "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": "arrived 8:40pm, after cut-off",
-   "items": [
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 24,
-     "qty_received": 24,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.96,
-    "time_received": 0.93,
-    "signature": 0.99,
-    "remarks": 0.82
-   },
-   "scan": "../corpus/scans/DR-240282.jpg",
-   "exceptions": [
-    "late"
-   ],
-   "notes": [
-    "received 20:40, window ended 16:00"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240289",
-   "sales_order": "SO-880351",
-   "client": "Luntian Foods",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Calamba DC",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-15",
+   "delivery_date": "2026-11-07",
    "time_received": "11:05",
    "signed": true,
    "receiver_name": "L. Bautista",
-   "remarks": "3 cs dented, tinanggap pa rin",
+   "remarks": "4 cs short - kulang",
    "items": [
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 3
-    },
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 20,
-     "qty_received": 20,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.97,
-    "quantities": 0.94,
-    "time_received": 0.88,
-    "signature": 0.99,
-    "remarks": 0.83
-   },
-   "scan": "../corpus/scans/DR-240289.jpg",
-   "exceptions": [
-    "damage"
-   ],
-   "notes": [
-    "Coco Jam 250g x24: 3 damaged"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
-   "affected_pct": 4.3,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240296",
-   "sales_order": "SO-880364",
-   "client": "Luntian Foods",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Calamba DC",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-13",
-   "time_received": "15:05",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": "2 ctns basa/damaged",
-   "items": [
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 2
-    },
     {
      "sku": "Coco Jam 250g x24",
      "qty_expected": 50,
@@ -1391,51 +1003,105 @@
     {
      "sku": "Banana Chips 100g x48",
      "qty_expected": 40,
-     "qty_received": 40,
+     "qty_received": 36,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 10,
+     "qty_received": 10,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.98,
-    "quantities": 0.96,
-    "time_received": 0.94,
-    "signature": 0.96,
-    "remarks": 0.92
+    "header": 0.99,
+    "quantities": 0.93,
+    "time_received": 0.89,
+    "signature": 0.91,
+    "remarks": 0.83
    },
-   "scan": "../corpus/scans/DR-240296.jpg",
+   "scan": "../corpus/scans/DR-240247.jpg",
    "exceptions": [
-    "damage"
+    "shortage"
    ],
    "notes": [
-    "Calamansi Juice 1L x12: 2 damaged"
+    "Banana Chips 100g x48: 4 short"
    ],
    "low_confidence": [],
    "status": "exception",
    "window_end": "16:00",
-   "affected_pct": 2.0,
+   "affected_pct": 4.0,
    "escalate": false
   },
   {
-   "dr_number": "DR-240303",
-   "sales_order": "SO-880377",
-   "client": "MediLuz Pharma",
-   "consignee": "Isla Retail Hub - Davao",
+   "dr_number": "DR-240254",
+   "sales_order": "SO-880286",
+   "client": "Brightwell Home Care",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
    "origin_site": "Calamba DC",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-04",
-   "time_received": "11:20",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-27",
+   "time_received": "11:50",
    "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": null,
+   "receiver_name": "R. Dela Pena",
+   "remarks": "4 cs short - kulang; 4 ctns basa/damaged",
    "items": [
     {
-     "sku": "Vitamin C 500mg x60",
-     "qty_expected": 20,
-     "qty_received": 20,
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 50,
+     "qty_received": 46,
      "qty_damaged": 0
     },
     {
-     "sku": "ORS Sachets x50",
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 4
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.94,
+    "time_received": 0.87,
+    "signature": 0.97,
+    "remarks": 0.9
+   },
+   "scan": "../corpus/scans/DR-240254.jpg",
+   "exceptions": [
+    "damage",
+    "shortage"
+   ],
+   "notes": [
+    "Dish Liquid 500ml x24: 4 short",
+    "Fabcon 900ml x12: 4 damaged"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "17:00",
+   "affected_pct": 10.8,
+   "escalate": true
+  },
+  {
+   "dr_number": "DR-240261",
+   "sales_order": "SO-880299",
+   "client": "Brightwell Home Care",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-02",
+   "time_received": "11:20",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
      "qty_expected": 30,
      "qty_received": 30,
      "qty_damaged": 0
@@ -1444,8 +1110,278 @@
    "confidence": {
     "header": 0.96,
     "quantities": 0.94,
-    "time_received": 0.96,
+    "time_received": 0.85,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240261.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240268",
+   "sales_order": "SO-880312",
+   "client": "Brightwell Home Care",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-19",
+   "time_received": "11:05",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.93,
+    "time_received": 0.88,
     "signature": 0.98,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240268.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240275",
+   "sales_order": "SO-880325",
+   "client": "Luntian Foods",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-09",
+   "time_received": "15:20",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.89,
+    "time_received": 0.9,
+    "signature": 0.91,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240275.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240282",
+   "sales_order": "SO-880338",
+   "client": "MediLuz Pharma",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-11",
+   "time_received": "11:50",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.92,
+    "time_received": 0.86,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240282.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240289",
+   "sales_order": "SO-880351",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-05",
+   "time_received": "14:50",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.93,
+    "time_received": 0.93,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240289.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240296",
+   "sales_order": "SO-880364",
+   "client": "Luntian Foods",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-09",
+   "time_received": "13:35",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.86,
+    "time_received": 0.96,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240296.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240303",
+   "sales_order": "SO-880377",
+   "client": "Brightwell Home Care",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-16",
+   "time_received": "15:05",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.93,
+    "time_received": 0.9,
+    "signature": 0.97,
     "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240303.jpg",
@@ -1460,34 +1396,34 @@
   {
    "dr_number": "DR-240310",
    "sales_order": "SO-880390",
-   "client": "MediLuz Pharma",
-   "consignee": "Tindahan Plus - Calamba",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-13",
-   "time_received": "12:20",
+   "client": "Brightwell Home Care",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-02",
+   "time_received": "14:50",
    "signed": true,
    "receiver_name": "L. Bautista",
    "remarks": null,
    "items": [
     {
-     "sku": "ORS Sachets x50",
+     "sku": "Fabcon 900ml x12",
      "qty_expected": 30,
      "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 40,
-     "qty_received": 40,
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 10,
+     "qty_received": 10,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.98,
-    "quantities": 0.95,
+    "header": 0.99,
+    "quantities": 0.87,
     "time_received": 0.91,
-    "signature": 0.96,
+    "signature": 0.97,
     "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240310.jpg",
@@ -1502,54 +1438,48 @@
   {
    "dr_number": "DR-240317",
    "sales_order": "SO-880403",
-   "client": "Luntian Foods",
-   "consignee": "Mabuhay Mart - Sta. Rosa",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-21",
-   "time_received": "16:35",
-   "signed": false,
-   "receiver_name": null,
-   "remarks": "consignee not around",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-07",
+   "time_received": "16:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
    "items": [
     {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 24,
-     "qty_received": 24,
+     "sku": "ORS Sachets x50",
+     "qty_expected": 30,
+     "qty_received": 30,
      "qty_damaged": 0
     },
     {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 24,
-     "qty_received": 24,
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     },
     {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 50,
-     "qty_received": 50,
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 10,
+     "qty_received": 10,
      "qty_damaged": 0
     }
    ],
    "confidence": {
-    "header": 0.97,
-    "quantities": 0.93,
-    "time_received": 0.85,
-    "signature": 0.96,
-    "remarks": 0.95
+    "header": 0.98,
+    "quantities": 0.94,
+    "time_received": 0.94,
+    "signature": 0.98,
+    "remarks": 0.99
    },
    "scan": "../corpus/scans/DR-240317.jpg",
-   "exceptions": [
-    "late",
-    "unsigned"
-   ],
-   "notes": [
-    "received 16:35, window ended 16:00",
-    "no consignee signature"
-   ],
+   "exceptions": [],
+   "notes": [],
    "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
+   "status": "clean",
+   "window_end": "17:00",
    "affected_pct": 0.0,
    "escalate": false
   },
@@ -1557,267 +1487,25 @@
    "dr_number": "DR-240324",
    "sales_order": "SO-880416",
    "client": "Luntian Foods",
-   "consignee": "Tindahan Plus - Calamba",
-   "origin_site": "Cebu",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
    "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-15",
-   "time_received": "13:20",
+   "delivery_date": "2026-11-21",
+   "time_received": "12:05",
    "signed": true,
    "receiver_name": "L. Bautista",
-   "remarks": "kulang 3 cs",
+   "remarks": null,
    "items": [
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 40,
-     "qty_received": 37,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
     {
      "sku": "Calamansi Juice 1L x12",
      "qty_expected": 30,
      "qty_received": 30,
      "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.98,
-    "quantities": 0.9,
-    "time_received": 0.94,
-    "signature": 0.95,
-    "remarks": 0.88
-   },
-   "scan": "../corpus/scans/DR-240324.jpg",
-   "exceptions": [
-    "shortage"
-   ],
-   "notes": [
-    "Banana Chips 100g x48: 3 short"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
-   "affected_pct": 2.7,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240331",
-   "sales_order": "SO-880429",
-   "client": "Luntian Foods",
-   "consignee": "Mabuhay Mart - Sta. Rosa",
-   "origin_site": "Manila North",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-08",
-   "time_received": "11:35",
-   "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": "1 cs dented, tinanggap pa rin",
-   "items": [
+    },
     {
      "sku": "Coco Jam 250g x24",
      "qty_expected": 20,
      "qty_received": 20,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 1
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.94,
-    "time_received": 0.84,
-    "signature": 0.95,
-    "remarks": 0.88
-   },
-   "scan": "../corpus/scans/DR-240331.jpg",
-   "exceptions": [
-    "damage"
-   ],
-   "notes": [
-    "Banana Chips 100g x48: 1 damaged"
-   ],
-   "low_confidence": [],
-   "status": "exception",
-   "window_end": "16:00",
-   "affected_pct": 0.9,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240338",
-   "sales_order": "SO-880442",
-   "client": "MediLuz Pharma",
-   "consignee": "PureCare Pharmacy - Cebu City",
-   "origin_site": "Manila North",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-09",
-   "time_received": "12:50",
-   "signed": true,
-   "receiver_name": "R. Dela Pena",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 40,
-     "qty_received": 40,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Vitamin C 500mg x60",
-     "qty_expected": 30,
-     "qty_received": 30,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.98,
-    "quantities": 0.91,
-    "time_received": 0.92,
-    "signature": 0.98,
-    "remarks": 0.99
-   },
-   "scan": "../corpus/scans/DR-240338.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [],
-   "status": "clean",
-   "window_end": "17:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240345",
-   "sales_order": "SO-880455",
-   "client": "Luntian Foods",
-   "consignee": "Isla Retail Hub - Davao",
-   "origin_site": "Cebu",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-11",
-   "time_received": "14:05",
-   "signed": true,
-   "receiver_name": "M. Reyes",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Coco Jam 250g x24",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 50,
-     "qty_received": 50,
-     "qty_damaged": 0
-    }
-   ],
-   "confidence": {
-    "header": 0.95,
-    "quantities": 0.89,
-    "time_received": 0.93,
-    "signature": 0.92,
-    "remarks": 0.76
-   },
-   "scan": "../corpus/scans/DR-240345.jpg",
-   "exceptions": [],
-   "notes": [],
-   "low_confidence": [
-    "remarks"
-   ],
-   "status": "review",
-   "window_end": "16:00",
-   "affected_pct": 0.0,
-   "escalate": false
-  },
-  {
-   "dr_number": "DR-240352",
-   "sales_order": "SO-880468",
-   "client": "MediLuz Pharma",
-   "consignee": "Tindahan Plus - Calamba",
-   "origin_site": "Cebu",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-16",
-   "time_received": "14:20",
-   "signed": false,
-   "receiver_name": null,
-   "remarks": "kulang 5 cs; 4 ctns basa/damaged; consignee not around",
-   "items": [
-    {
-     "sku": "Vitamin C 500mg x60",
-     "qty_expected": 24,
-     "qty_received": 19,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Paracetamol 500mg x100 (box)",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 4
-    }
-   ],
-   "confidence": {
-    "header": 0.98,
-    "quantities": 0.91,
-    "time_received": 0.96,
-    "signature": 0.66,
-    "remarks": 0.91
-   },
-   "scan": "../corpus/scans/DR-240352.jpg",
-   "exceptions": [
-    "damage",
-    "shortage",
-    "unsigned"
-   ],
-   "notes": [
-    "Vitamin C 500mg x60: 5 short",
-    "Paracetamol 500mg x100 (box): 4 damaged",
-    "no consignee signature"
-   ],
-   "low_confidence": [
-    "signature"
-   ],
-   "status": "review",
-   "window_end": "17:00",
-   "affected_pct": 26.5,
-   "escalate": true
-  },
-  {
-   "dr_number": "DR-240359",
-   "sales_order": "SO-880481",
-   "client": "Luntian Foods",
-   "consignee": "Bayanihan Supermart - Pasig",
-   "origin_site": "Calamba DC",
-   "haulier": "Islas Freight",
-   "delivery_date": "2026-11-11",
-   "time_received": "11:05",
-   "signed": true,
-   "receiver_name": "L. Bautista",
-   "remarks": null,
-   "items": [
-    {
-     "sku": "Banana Chips 100g x48",
-     "qty_expected": 10,
-     "qty_received": 10,
-     "qty_damaged": 0
-    },
-    {
-     "sku": "Calamansi Juice 1L x12",
-     "qty_expected": 10,
-     "qty_received": 10,
      "qty_damaged": 0
     }
    ],
@@ -1825,10 +1513,10 @@
     "header": 0.98,
     "quantities": 0.96,
     "time_received": 0.95,
-    "signature": 0.93,
+    "signature": 0.94,
     "remarks": 0.99
    },
-   "scan": "../corpus/scans/DR-240359.jpg",
+   "scan": "../corpus/scans/DR-240324.jpg",
    "exceptions": [],
    "notes": [],
    "low_confidence": [],
@@ -1838,29 +1526,71 @@
    "escalate": false
   },
   {
-   "dr_number": "DR-240366",
-   "sales_order": "SO-880494",
-   "client": "Brightwell Home Care",
-   "consignee": "Kalye Grocers - Quezon City",
-   "origin_site": "Cebu",
-   "haulier": "Northline Trucking",
-   "delivery_date": "2026-11-02",
-   "time_received": "15:50",
+   "dr_number": "DR-240331",
+   "sales_order": "SO-880429",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-05",
+   "time_received": "16:35",
    "signed": true,
-   "receiver_name": "J. Santos",
+   "receiver_name": "M. Reyes",
    "remarks": null,
    "items": [
     {
-     "sku": "Laundry Powder 1kg x12",
+     "sku": "ORS Sachets x50",
      "qty_expected": 40,
      "qty_received": 40,
      "qty_damaged": 0
     },
     {
-     "sku": "Fabcon 900ml x12",
-     "qty_expected": 20,
-     "qty_received": 20,
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 50,
+     "qty_received": 50,
      "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.92,
+    "time_received": 0.92,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240331.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240338",
+   "sales_order": "SO-880442",
+   "client": "Brightwell Home Care",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-26",
+   "time_received": "18:40",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": "2 ctns basa/damaged; arrived 6:40pm, after cut-off",
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 2
     },
     {
      "sku": "Dish Liquid 500ml x24",
@@ -1870,13 +1600,67 @@
     }
    ],
    "confidence": {
-    "header": 0.96,
+    "header": 0.97,
     "quantities": 0.87,
-    "time_received": 0.9,
-    "signature": 0.98,
+    "time_received": 0.92,
+    "signature": 0.99,
+    "remarks": 0.93
+   },
+   "scan": "../corpus/scans/DR-240338.jpg",
+   "exceptions": [
+    "damage",
+    "late"
+   ],
+   "notes": [
+    "Fabcon 900ml x12: 2 damaged",
+    "received 18:40, window ended 17:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "17:00",
+   "affected_pct": 2.9,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240345",
+   "sales_order": "SO-880455",
+   "client": "MediLuz Pharma",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-18",
+   "time_received": "13:35",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.94,
+    "time_received": 0.92,
+    "signature": 0.94,
     "remarks": 0.99
    },
-   "scan": "../corpus/scans/DR-240366.jpg",
+   "scan": "../corpus/scans/DR-240345.jpg",
    "exceptions": [],
    "notes": [],
    "low_confidence": [],
@@ -1886,22 +1670,698 @@
    "escalate": false
   },
   {
+   "dr_number": "DR-240352",
+   "sales_order": "SO-880468",
+   "client": "Luntian Foods",
+   "consignee": "Sugbo Fresh Market - Mandaue",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-15",
+   "time_received": "12:35",
+   "signed": false,
+   "receiver_name": null,
+   "remarks": "no one to sign, guard lang",
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.94,
+    "time_received": 0.84,
+    "signature": 0.95,
+    "remarks": 0.88
+   },
+   "scan": "../corpus/scans/DR-240352.jpg",
+   "exceptions": [
+    "unsigned"
+   ],
+   "notes": [
+    "no consignee signature"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240359",
+   "sales_order": "SO-880481",
+   "client": "MediLuz Pharma",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-12",
+   "time_received": "15:35",
+   "signed": false,
+   "receiver_name": null,
+   "remarks": "no one to sign, guard lang",
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.58,
+    "time_received": 0.92,
+    "signature": 0.98,
+    "remarks": 0.85
+   },
+   "scan": "../corpus/scans/DR-240359.jpg",
+   "exceptions": [
+    "unsigned"
+   ],
+   "notes": [
+    "no consignee signature"
+   ],
+   "low_confidence": [
+    "quantities"
+   ],
+   "status": "review",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240366",
+   "sales_order": "SO-880494",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-19",
+   "time_received": "10:20",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.92,
+    "time_received": 0.94,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240366.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
    "dr_number": "DR-240373",
    "sales_order": "SO-880507",
-   "client": "MediLuz Pharma",
-   "consignee": "Bayanihan Supermart - Pasig",
+   "client": "Luntian Foods",
+   "consignee": "Tindahan Plus - Calamba",
    "origin_site": "Calamba DC",
-   "haulier": "Bayside Haulage",
-   "delivery_date": "2026-11-02",
-   "time_received": "19:40",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-03",
+   "time_received": "14:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.89,
+    "time_received": 0.89,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240373.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240380",
+   "sales_order": "SO-880520",
+   "client": "MediLuz Pharma",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-15",
+   "time_received": "15:50",
    "signed": true,
    "receiver_name": "J. Santos",
-   "remarks": "kulang 4 cs; late dating 7:40pm",
+   "remarks": null,
    "items": [
     {
      "sku": "Vitamin C 500mg x60",
      "qty_expected": 20,
      "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.94,
+    "time_received": 0.87,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240380.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240387",
+   "sales_order": "SO-880533",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-13",
+   "time_received": "12:20",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.88,
+    "time_received": 0.86,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240387.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240394",
+   "sales_order": "SO-880546",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-08",
+   "time_received": "13:05",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.87,
+    "time_received": 0.97,
+    "signature": 0.97,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240394.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240401",
+   "sales_order": "SO-880559",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-23",
+   "time_received": "12:20",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.96,
+    "time_received": 0.95,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240401.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240408",
+   "sales_order": "SO-880572",
+   "client": "Luntian Foods",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-09",
+   "time_received": "12:05",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.94,
+    "time_received": 0.95,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240408.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240415",
+   "sales_order": "SO-880585",
+   "client": "MediLuz Pharma",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-26",
+   "time_received": "10:05",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.89,
+    "time_received": 0.92,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240415.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240422",
+   "sales_order": "SO-880598",
+   "client": "MediLuz Pharma",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-22",
+   "time_received": "16:50",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.93,
+    "time_received": 0.91,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240422.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240429",
+   "sales_order": "SO-880611",
+   "client": "Luntian Foods",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-18",
+   "time_received": "15:20",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.94,
+    "time_received": 0.87,
+    "signature": 0.97,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240429.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240436",
+   "sales_order": "SO-880624",
+   "client": "Luntian Foods",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-12",
+   "time_received": "09:35",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.87,
+    "time_received": 0.85,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240436.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240443",
+   "sales_order": "SO-880637",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-20",
+   "time_received": "15:05",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.87,
+    "time_received": 0.87,
+    "signature": 0.97,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240443.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240450",
+   "sales_order": "SO-880650",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-09",
+   "time_received": "14:20",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.94,
+    "time_received": 0.91,
+    "signature": 0.9,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240450.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240457",
+   "sales_order": "SO-880663",
+   "client": "MediLuz Pharma",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-15",
+   "time_received": "16:35",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 24,
+     "qty_received": 24,
      "qty_damaged": 0
     },
     {
@@ -1912,31 +2372,1319 @@
     },
     {
      "sku": "ORS Sachets x50",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.92,
+    "time_received": 0.96,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240457.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240464",
+   "sales_order": "SO-880676",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-16",
+   "time_received": "12:50",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
      "qty_expected": 10,
-     "qty_received": 6,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.95,
+    "time_received": 0.93,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240464.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240471",
+   "sales_order": "SO-880689",
+   "client": "Brightwell Home Care",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-09",
+   "time_received": "13:20",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.9,
+    "time_received": 0.9,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240471.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240478",
+   "sales_order": "SO-880702",
+   "client": "MediLuz Pharma",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-11",
+   "time_received": "11:05",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.92,
+    "time_received": 0.92,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240478.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240485",
+   "sales_order": "SO-880715",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-11",
+   "time_received": "12:50",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.9,
+    "time_received": 0.97,
+    "signature": 0.91,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240485.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240492",
+   "sales_order": "SO-880728",
+   "client": "Brightwell Home Care",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-24",
+   "time_received": "13:20",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 20,
+     "qty_received": 20,
      "qty_damaged": 0
     }
    ],
    "confidence": {
     "header": 0.98,
     "quantities": 0.96,
-    "time_received": 0.88,
+    "time_received": 0.86,
     "signature": 0.92,
-    "remarks": 0.88
+    "remarks": 0.99
    },
-   "scan": "../corpus/scans/DR-240373.jpg",
+   "scan": "../corpus/scans/DR-240492.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240499",
+   "sales_order": "SO-880741",
+   "client": "MediLuz Pharma",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-16",
+   "time_received": "11:50",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.89,
+    "time_received": 0.97,
+    "signature": 0.98,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240499.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240506",
+   "sales_order": "SO-880754",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-06",
+   "time_received": "16:20",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": "3 ctns basa/damaged",
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 3
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.86,
+    "time_received": 0.91,
+    "signature": 0.9,
+    "remarks": 0.86
+   },
+   "scan": "../corpus/scans/DR-240506.jpg",
    "exceptions": [
-    "late",
-    "shortage"
+    "damage",
+    "late"
    ],
    "notes": [
-    "ORS Sachets x50: 4 short",
-    "received 19:40, window ended 17:00"
+    "Banana Chips 100g x48: 3 damaged",
+    "received 16:20, window ended 16:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "16:00",
+   "affected_pct": 3.8,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240513",
+   "sales_order": "SO-880767",
+   "client": "Luntian Foods",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-19",
+   "time_received": "12:35",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.96,
+    "time_received": 0.87,
+    "signature": 0.98,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240513.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240520",
+   "sales_order": "SO-880780",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-11",
+   "time_received": "15:35",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.92,
+    "time_received": 0.93,
+    "signature": 0.98,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240520.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240527",
+   "sales_order": "SO-880793",
+   "client": "MediLuz Pharma",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-03",
+   "time_received": "10:35",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.96,
+    "time_received": 0.91,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240527.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240534",
+   "sales_order": "SO-880806",
+   "client": "Brightwell Home Care",
+   "consignee": "Sugbo Fresh Market - Mandaue",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-14",
+   "time_received": "10:50",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.92,
+    "time_received": 0.93,
+    "signature": 0.97,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240534.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240541",
+   "sales_order": "SO-880819",
+   "client": "Luntian Foods",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-10",
+   "time_received": "20:10",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": "arrived 8:10pm, after cut-off",
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.95,
+    "time_received": 0.91,
+    "signature": 0.91,
+    "remarks": 0.89
+   },
+   "scan": "../corpus/scans/DR-240541.jpg",
+   "exceptions": [
+    "late"
+   ],
+   "notes": [
+    "received 20:10, window ended 16:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240548",
+   "sales_order": "SO-880832",
+   "client": "Luntian Foods",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-09",
+   "time_received": "12:50",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.93,
+    "time_received": 0.96,
+    "signature": 0.98,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240548.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240555",
+   "sales_order": "SO-880845",
+   "client": "Luntian Foods",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-15",
+   "time_received": "10:50",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.88,
+    "time_received": 0.91,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240555.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240562",
+   "sales_order": "SO-880858",
+   "client": "Brightwell Home Care",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-07",
+   "time_received": "16:05",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.87,
+    "time_received": 0.84,
+    "signature": 0.93,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240562.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240569",
+   "sales_order": "SO-880871",
+   "client": "Luntian Foods",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-04",
+   "time_received": "13:50",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.96,
+    "time_received": 0.91,
+    "signature": 0.99,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240569.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240576",
+   "sales_order": "SO-880884",
+   "client": "Luntian Foods",
+   "consignee": "Kalye Grocers - Quezon City",
+   "origin_site": "Manila North",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-22",
+   "time_received": "16:05",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Banana Chips 100g x48",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Calamansi Juice 1L x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Coco Jam 250g x24",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.88,
+    "time_received": 0.96,
+    "signature": 0.94,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240576.jpg",
+   "exceptions": [
+    "late"
+   ],
+   "notes": [
+    "received 16:05, window ended 16:00"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "16:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240583",
+   "sales_order": "SO-880897",
+   "client": "Brightwell Home Care",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-06",
+   "time_received": "10:05",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.9,
+    "time_received": 0.87,
+    "signature": 0.94,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240583.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240590",
+   "sales_order": "SO-880910",
+   "client": "Brightwell Home Care",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-08",
+   "time_received": "20:10",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": "late dating 8:10pm",
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.99,
+    "quantities": 0.96,
+    "time_received": 0.96,
+    "signature": 0.95,
+    "remarks": 0.83
+   },
+   "scan": "../corpus/scans/DR-240590.jpg",
+   "exceptions": [
+    "late"
+   ],
+   "notes": [
+    "received 20:10, window ended 17:00"
    ],
    "low_confidence": [],
    "status": "exception",
    "window_end": "17:00",
-   "affected_pct": 10.0,
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240597",
+   "sales_order": "SO-880923",
+   "client": "Brightwell Home Care",
+   "consignee": "PureCare Pharmacy - Cebu City",
+   "origin_site": "Cebu",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-03",
+   "time_received": "13:20",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": "3 ctns crushed",
+   "items": [
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 3
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.89,
+    "time_received": 0.93,
+    "signature": 0.99,
+    "remarks": 0.82
+   },
+   "scan": "../corpus/scans/DR-240597.jpg",
+   "exceptions": [
+    "damage"
+   ],
+   "notes": [
+    "Fabcon 900ml x12: 3 damaged"
+   ],
+   "low_confidence": [],
+   "status": "exception",
+   "window_end": "17:00",
+   "affected_pct": 4.1,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240604",
+   "sales_order": "SO-880936",
+   "client": "Brightwell Home Care",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-18",
+   "time_received": "11:35",
+   "signed": true,
+   "receiver_name": "J. Santos",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.95,
+    "quantities": 0.89,
+    "time_received": 0.93,
+    "signature": 0.92,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240604.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240611",
+   "sales_order": "SO-880949",
+   "client": "Brightwell Home Care",
+   "consignee": "Tindahan Plus - Calamba",
+   "origin_site": "Calamba DC",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-19",
+   "time_received": "14:20",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.92,
+    "time_received": 0.95,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240611.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240618",
+   "sales_order": "SO-880962",
+   "client": "Brightwell Home Care",
+   "consignee": "Durian Grocers - Tagum",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-26",
+   "time_received": "15:35",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Laundry Powder 1kg x12",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.96,
+    "time_received": 0.84,
+    "signature": 0.96,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240618.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240625",
+   "sales_order": "SO-880975",
+   "client": "MediLuz Pharma",
+   "consignee": "Isla Retail Hub - Davao",
+   "origin_site": "Davao",
+   "haulier": "Islas Freight",
+   "delivery_date": "2026-11-23",
+   "time_received": "09:35",
+   "signed": true,
+   "receiver_name": "L. Bautista",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 50,
+     "qty_received": 50,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.97,
+    "quantities": 0.92,
+    "time_received": 0.95,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240625.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240632",
+   "sales_order": "SO-880988",
+   "client": "Brightwell Home Care",
+   "consignee": "Bayanihan Supermart - Pasig",
+   "origin_site": "Manila North",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-17",
+   "time_received": "09:35",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Fabcon 900ml x12",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Dish Liquid 500ml x24",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.92,
+    "time_received": 0.92,
+    "signature": 0.91,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240632.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240639",
+   "sales_order": "SO-881001",
+   "client": "MediLuz Pharma",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-18",
+   "time_received": "11:50",
+   "signed": true,
+   "receiver_name": "A. Cruz",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 10,
+     "qty_received": 10,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.98,
+    "quantities": 0.9,
+    "time_received": 0.86,
+    "signature": 0.95,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240639.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240646",
+   "sales_order": "SO-881014",
+   "client": "MediLuz Pharma",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Northline Trucking",
+   "delivery_date": "2026-11-24",
+   "time_received": "14:35",
+   "signed": true,
+   "receiver_name": "M. Reyes",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 40,
+     "qty_received": 40,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 20,
+     "qty_received": 20,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.95,
+    "time_received": 0.87,
+    "signature": 0.91,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240646.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
+   "escalate": false
+  },
+  {
+   "dr_number": "DR-240653",
+   "sales_order": "SO-881027",
+   "client": "MediLuz Pharma",
+   "consignee": "Mabuhay Mart - Sta. Rosa",
+   "origin_site": "Calamba DC",
+   "haulier": "Bayside Haulage",
+   "delivery_date": "2026-11-21",
+   "time_received": "16:05",
+   "signed": true,
+   "receiver_name": "R. Dela Pena",
+   "remarks": null,
+   "items": [
+    {
+     "sku": "Vitamin C 500mg x60",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "ORS Sachets x50",
+     "qty_expected": 30,
+     "qty_received": 30,
+     "qty_damaged": 0
+    },
+    {
+     "sku": "Paracetamol 500mg x100 (box)",
+     "qty_expected": 24,
+     "qty_received": 24,
+     "qty_damaged": 0
+    }
+   ],
+   "confidence": {
+    "header": 0.96,
+    "quantities": 0.87,
+    "time_received": 0.89,
+    "signature": 0.94,
+    "remarks": 0.99
+   },
+   "scan": "../corpus/scans/DR-240653.jpg",
+   "exceptions": [],
+   "notes": [],
+   "low_confidence": [],
+   "status": "clean",
+   "window_end": "17:00",
+   "affected_pct": 0.0,
    "escalate": false
   }
  ]
